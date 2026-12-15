@@ -1436,7 +1436,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       languagesTitle: 'Idiomas',
       rights: 'th-sportwelt@outlook.de · WhatsApp 0176 57940581',
     },
-  },,
+  },
   el: {
     nav: { collection: 'Συλλογή', configurator: 'Δημιουργία σχεδίου', account: 'Λογαριασμός & Παρακολούθηση', reviews: 'Κριτικές', cart: 'Καλάθι' },
     promoBanner: 'Δωρεάν αποστολή για παραγγελίες άνω των 50,00 € · Αρωματικά με εθνικά σχέδια 0,70 € · Αρώματα σε γυάλινο μπουκάλι 9,90 €',
