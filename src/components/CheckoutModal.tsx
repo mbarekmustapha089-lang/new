@@ -1045,8 +1045,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 >
                   {t.checkout.backToCart}
                 </button>
-                {(paymentMethod === 'PayPal' ||
-                  (paymentMethod === 'Kreditkarte' && stripeConfig?.configured)) && (
+                {paymentMethod === 'Kreditkarte' && stripeConfig?.configured && (
                   <button
                     type="submit"
                     disabled={submitting || cart.length === 0}
