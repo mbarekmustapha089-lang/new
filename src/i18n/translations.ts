@@ -8,6 +8,7 @@ export const LANGUAGE_LABELS: Record<LanguageCode, { label: string; native: stri
   it: { label: 'IT', native: 'Italiano' },
   bs: { label: 'BS', native: 'Bosanski' },
   pt: { label: 'PT', native: 'Português' },
+  el: { label: 'EL', native: 'Ελληνικά' },
 };
 
 export interface TranslationBundle {
@@ -1435,5 +1436,92 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       languagesTitle: 'Idiomas',
       rights: 'th-sportwelt@outlook.de · WhatsApp 0176 57940581',
     },
+  },,
+  el: {
+    nav: { collection: 'Συλλογή', configurator: 'Δημιουργία σχεδίου', account: 'Λογαριασμός & Παρακολούθηση', reviews: 'Κριτικές', cart: 'Καλάθι' },
+    promoBanner: 'Δωρεάν αποστολή για παραγγελίες άνω των 50,00 € · Αρωματικά με εθνικά σχέδια 0,70 € · Αρώματα σε γυάλινο μπουκάλι 9,90 €',
+    hero: {
+      kicker: 'Μινιμαλιστικά αρώματα αυτοκινήτου · Κατασκευασμένα στη Γερμανία',
+      title: 'Αρώματα αυτοκινήτου με το σχέδιο της χώρας σας',
+      subtitle: 'Δημιουργήστε εξατομικευμένα αρωματικά για Γερμανία, Τουρκία, Αλβανία, Ιταλία, Ελλάδα, Βοσνία ή Βουλγαρία από 0,70 € — ή ανακαλύψτε τα αρώματα σε γυάλινα μπουκάλια μας με 9,90 €.',
+      ctaPrimary: 'Ανακαλύψτε τη συλλογή', ctaSecondary: 'Δημιουργήστε σχέδιο',
+      trustLine1: '0,70 € ανά αρωματικό με σχέδιο', trustLine2: '9,90 € άρωμα σε γυάλινο μπουκάλι', trustLine3: 'Δωρεάν αποστολή από 50,00 €'
+    },
+    catalog: {
+      sectionTitle: 'Η συλλογή αρωμάτων μας', sectionSubtitle: 'Επιλέξτε ανάμεσα σε επτά μοναδικά εθνικά σχέδια ή χειροποίητα γεμισμένα γυάλινα μπουκάλια.',
+      tabAll: 'Όλα τα προϊόντα', tabCards: 'Εθνικά σχέδια (0,70 €)', tabBottles: 'Αρώματα σε μπουκάλι (9,90 €)',
+      addToCart: 'Προσθήκη στο καλάθι', added: 'Προστέθηκε', perPiece: 'ανά τεμάχιο', selectScent: 'Επιλέξτε άρωμα',
+      bottleBadge: 'Γυάλινο μπουκάλι 10 ml', cardBadge: 'Βαμβακερό χαρτί', lastDays: 'ημέρες διάρκειας αρώματος'
+    },
+    customizer: {
+      title: 'Δημιουργία εξατομικευμένου σχεδίου', subtitle: 'Δημιουργήστε το δικό σας αρωματικό αυτοκινήτου, ανεβάστε το λογότυπό σας και επιλέξτε το αγαπημένο σας άρωμα.',
+      chooseMotif: 'Επιλέξτε σχήμα', chooseScent: 'Επιλέξτε άρωμα', uploadGraphic: 'Ανεβάστε δικό σας σχέδιο (PNG / JPG)',
+      removeGraphic: 'Διαγραφή', customMinOrderHint: 'Προσωπικό σχέδιο: ελάχιστη παραγγελία 100 τεμ.', quantityLabel: 'Ποσότητα',
+      unitPriceLabel: 'Τιμή ανά τεμάχιο', addCustomToCart: 'Προσθήκη εξατομικευμένου αρωματικού στο καλάθι', previewLabel: 'Προεπισκόπηση στον καθρέφτη'
+    },
+    recommendations: {
+      title: 'Προτάσεις για εσάς', subtitle: 'Εξατομικευμένες προτάσεις αρωμάτων με βάση το καλάθι σας και δημοφιλείς συνδυασμούς.',
+      reasonDefault: 'Δημοφιλής συνδυασμός για μια φρέσκια εμπειρία οδήγησης',
+      reasonCountryMatch: 'Ταιριάζει ιδανικά με το εθνικό σχέδιο που επιλέξατε',
+      reasonCartBoost: 'Σας βοηθά να φτάσετε το όριο δωρεάν αποστολής των 50 €'
+    },
+    cart: {
+      title: 'Το καλάθι σας', emptyTitle: 'Το καλάθι σας είναι άδειο', emptyDesc: 'Προσθέστε αρωματικά με εθνικά σχέδια προς 0,70 € ή αρώματα σε μπουκάλι προς 9,90 €.',
+      freeShippingUnlocked: 'Ενεργοποιήθηκε η δωρεάν αποστολή (από 50,00 €)', freeShippingRemaining: 'Απομένουν {amount} για δωρεάν αποστολή',
+      subtotal: 'Μερικό σύνολο', shipping: 'Μεταφορικά', shippingFree: 'Δωρεάν', vatIncluded: 'Περιλαμβάνεται ΦΠΑ 19 %',
+      total: 'Σύνολο', checkoutBtn: 'Μετάβαση στο ταμείο', remove: 'Αφαίρεση'
+    },
+    checkout: {
+      title: 'Ταμείο', subtitle: 'Ασφαλής πληρωμή μέσω PayPal ή πιστωτικής κάρτας.',
+      signInRequiredTitle: 'Συνδεθείτε για παραγγελίες και ζωντανή παρακολούθηση',
+      signInRequiredDesc: 'Συνδεθείτε με Google για να αποθηκεύσετε την παραγγελία σας, να παρακολουθείτε την αποστολή και να λαμβάνετε το τιμολόγιό σας.',
+      signInGoogle: 'Σύνδεση με Google', shippingDetails: 'Διεύθυνση παράδοσης και χρέωσης', fullName: 'Ονοματεπώνυμο',
+      email: 'Email επιβεβαίωσης', phone: 'Τηλέφωνο / WhatsApp', street: 'Οδός και αριθμός', postalCode: 'Ταχυδρομικός κώδικας',
+      city: 'Πόλη', country: 'Χώρα', paymentMethod: 'Επιλέξτε τρόπο πληρωμής', paypalDesc: 'Γρήγορη και ασφαλής έγκριση μέσω του λογαριασμού PayPal σας.',
+      cardDesc: 'Ασφαλής επεξεργασία Visa, Mastercard ή American Express.', cardHolder: 'Κάτοχος κάρτας', cardNumber: 'Αριθμός κάρτας',
+      cardExpiry: 'Ημερομηνία λήξης (ΜΜ/ΕΕ)', cardCvc: 'Κωδικός ασφαλείας (CVC)', payNow: 'Ολοκλήρωση πληρωμής',
+      processing: 'Έγκριση πληρωμής...', backToCart: 'Επιστροφή στο καλάθι', confirmationTitle: 'Η παραγγελία επιβεβαιώθηκε και δημιουργήθηκε τιμολόγιο',
+      confirmationDesc: 'Η παραγγελία σας καταχωρήθηκε. Η επιβεβαίωση και το τιμολόγιο είναι διαθέσιμα παρακάτω.',
+      emailSentNotice: 'Η επιβεβαίωση στάλθηκε στο {email} (αντίγραφο στο th-sportwelt@outlook.de)',
+      viewInvoice: 'Άνοιγμα τιμολογίου', trackOrder: 'Ζωντανή παρακολούθηση'
+    },
+    dashboard: {
+      title: 'Πίνακας πελάτη και ζωντανή παρακολούθηση', subtitle: 'Παρακολουθήστε τις αποστολές σας, κατεβάστε τιμολόγια και διαχειριστείτε ειδοποιήσεις.',
+      signInPrompt: 'Συνδεθείτε με Google για να δείτε το ιστορικό παραγγελιών, την παρακολούθηση και τα τιμολόγιά σας.',
+      signOut: 'Αποσύνδεση', tabOrders: 'Οι παραγγελίες μου', tabTracking: 'Παρακολούθηση', tabNotifications: 'Ειδοποιήσεις', tabProfile: 'Προφίλ',
+      noOrders: 'Δεν υπάρχουν ακόμη παραγγελίες.', orderNumber: 'Αριθμός παραγγελίας', invoiceNumber: 'Αριθμός τιμολογίου',
+      trackingNumber: 'Κωδικός αποστολής', openInvoice: 'Προβολή τιμολογίου', advanceTracking: 'Ενημέρωση επόμενου σταδίου',
+      deliveredLabel: 'Παραδόθηκε', pushToggle: 'Push ειδοποιήσεις για την κατάσταση παραγγελίας',
+      emailToggle: 'Αυτόματες επιβεβαιώσεις μέσω email', enableBrowserPush: 'Ενεργοποίηση ειδοποιήσεων browser',
+      browserPushActive: 'Οι ειδοποιήσεις browser είναι ενεργές', saveProfile: 'Αποθήκευση στοιχείων', profileSaved: 'Αποθηκεύτηκε',
+      markAllRead: 'Σήμανση όλων ως αναγνωσμένων'
+    },
+    statusLabels: { confirmed: 'Η παραγγελία επιβεβαιώθηκε', crafting: 'Παραγωγή αρώματος και σχεδίου', shipped: 'Παραδόθηκε στην DHL', out_for_delivery: 'Σε διανομή', delivered: 'Παραδόθηκε με επιτυχία' },
+    invoice: {
+      title: 'Τιμολόγιο', seller: 'Πωλητής', buyer: 'Αγοραστής', date: 'Ημερομηνία τιμολογίου', paymentMethod: 'Τρόπος πληρωμής',
+      item: 'Προϊόν / Σχέδιο και άρωμα', qty: 'Ποσ.', unitPrice: 'Τιμή μονάδας', lineTotal: 'Σύνολο', netAmount: 'Καθαρή αξία',
+      vat19: 'ΦΠΑ (19 %)', printBtn: 'Εκτύπωση / Αποθήκευση PDF', downloadHtml: 'Λήψη τιμολογίου', close: 'Κλείσιμο'
+    },
+    reviews: {
+      title: 'Κριτικές πελατών', subtitle: 'Πραγματικές εμπειρίες πελατών σχετικά με τη διάρκεια του αρώματος, την ποιότητα εκτύπωσης και την αποστολή.',
+      writeReview: 'Γράψτε κριτική', selectProduct: 'Επιλέξτε προϊόν', ratingLabel: 'Αξιολόγηση',
+      commentPlaceholder: 'Πείτε μας πώς σας αρέσει το άρωμα και το σχέδιο στο αυτοκίνητό σας...',
+      submitReview: 'Δημοσίευση κριτικής', signInToReview: 'Συνδεθείτε με Google για να δημοσιεύσετε κριτική',
+      verified: 'Επαληθευμένη κριτική', averageRating: 'Μέσος όρος', totalReviews: 'Κριτικές'
+    },
+    chat: {
+      openButton: 'Ζωντανή υποστήριξη', title: 'Ζωντανή συνομιλία εξυπηρέτησης', subtitle: 'Εξυπηρέτηση πελατών · Γρήγορη απάντηση',
+      whatsappDirect: 'WhatsApp 0176 57940581', emailDirect: 'th-sportwelt@outlook.de',
+      placeholder: 'Ρωτήστε μας για σχέδια, αποστολή ή παραγγελία...', send: 'Αποστολή',
+      welcomeMsg: 'Καλώς ήρθατε! Πώς μπορούμε να σας βοηθήσουμε με τα αρώματα αυτοκινήτου;',
+      autoReply: 'Ευχαριστούμε για το μήνυμά σας! Η ομάδα μας θα σας απαντήσει σύντομα. Για άμεση υποστήριξη WhatsApp: 017657940581 ή th-sportwelt@outlook.de.'
+    },
+    footer: {
+      tagline: 'Μινιμαλιστικά αρώματα αυτοκινήτου με εθνικά σχέδια και γυάλινα μπουκάλια.',
+      contactTitle: 'Επικοινωνία και υποστήριξη', shippingTitle: 'Αποστολή και πληρωμή',
+      shippingText: 'Δωρεάν αποστολή από 50,00 € · PayPal και κάρτα · Αυτόματο τιμολόγιο.',
+      languagesTitle: 'Γλώσσες', rights: 'th-sportwelt@outlook.de · WhatsApp 0176 57940581'
+    }
   },
+
 };
