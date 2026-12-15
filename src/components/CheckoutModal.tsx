@@ -512,9 +512,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           }),
         });
 
-        const data = (await resp.json()) as { id?: string; error?: string };
+        const data = (await resp.json()) as {
+          id?: string;
+          error?: string;
+          details?: string;
+          debugId?: string | null;
+        };
         if (!resp.ok || !data.id) {
-          const msg = data.error || 'PayPal-Zahlung konnte nicht gestartet werden.';
+          const msg = [
+            data.error || 'PayPal order could not be started.',
+            data.details,
+            data.debugId ? `PayPal debug ID: ${data.debugId}` : '',
+          ].filter(Boolean).join(' ');
           setErrorMsg(msg);
           throw new Error(msg);
         }
