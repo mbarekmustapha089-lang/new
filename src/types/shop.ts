@@ -1,4 +1,4 @@
-export type LanguageCode = 'de' | 'en' | 'tr' | 'sq' | 'it' | 'bs' | 'pt';
+export type LanguageCode = 'de' | 'en' | 'tr' | 'sq' | 'it' | 'bs' | 'pt' | 'el';
 
 export type CountryMotifId =
   | 'deutschland'
