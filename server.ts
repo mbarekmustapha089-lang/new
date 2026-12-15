@@ -518,18 +518,45 @@ async function startServer() {
           return;
         }
 
-        pruneExpiredPendingOrders();
-        const pendingOrder = pendingPayPalOrders.get(paypalOrderId);
-        if (!pendingOrder) {
-          res.status(404).json({ error: 'PayPal-Bestellung ist abgelaufen oder wurde bereits verarbeitet. Bitte starte den Checkout erneut.' });
+        const { token, baseUrl } = await getPayPalAccessToken();
+
+        // Read the PayPal order itself so capture also works when Cloud Run routes
+        // the request to a different instance than the one that created the order.
+        const detailsResp = await fetch(
+          `${baseUrl}/v2/checkout/orders/${paypalOrderId}`,
+          {
+            method: 'GET',
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
+        const details = (await detailsResp.json()) as {
+          id?: string;
+          status?: string;
+          purchase_units?: Array<{
+            custom_id?: string;
+            amount?: { currency_code?: string; value?: string };
+          }>;
+        };
+        const orderUnit = details.purchase_units?.[0];
+        const expectedTotal = orderUnit?.amount?.value
+          ? Number(orderUnit.amount.value).toFixed(2)
+          : '';
+        if (
+          !detailsResp.ok ||
+          details.id !== paypalOrderId ||
+          details.status !== 'APPROVED' ||
+          !orderUnit?.custom_id ||
+          orderUnit.amount?.currency_code !== 'EUR' ||
+          !/^\\d+\\.\\d{2}$/.test(expectedTotal)
+        ) {
+          res.status(402).json({ error: 'PayPal-Bestellung ist ungültig oder nicht freigegeben.' });
           return;
         }
-        if (req.firebaseUser?.uid && req.firebaseUser.uid !== pendingOrder.uid) {
+        if (req.firebaseUser?.uid && req.firebaseUser.uid !== orderUnit.custom_id) {
           res.status(403).json({ error: 'Diese PayPal-Bestellung gehört zu einem anderen Konto.' });
           return;
         }
 
-        const { token, baseUrl } = await getPayPalAccessToken();
         const captureResp = await fetch(
           `${baseUrl}/v2/checkout/orders/${paypalOrderId}/capture`,
           {
@@ -571,7 +598,7 @@ async function startServer() {
           return;
         }
 
-        if (purchaseUnit?.custom_id !== pendingOrder.uid) {
+        if (purchaseUnit?.custom_id !== orderUnit.custom_id) {
           res.status(403).json({ error: 'Die PayPal-Bestellung konnte nicht eindeutig zugeordnet werden.' });
           return;
         }
@@ -581,7 +608,7 @@ async function startServer() {
           : '0.00';
         if (
           capture.amount?.currency_code !== 'EUR' ||
-          capturedValue !== pendingOrder.expectedTotal
+          capturedValue !== expectedTotal
         ) {
           res.status(402).json({ error: 'Der bezahlte Betrag stimmt nicht mit der Bestellung überein.' });
           return;
