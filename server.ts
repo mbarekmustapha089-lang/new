@@ -208,7 +208,14 @@ function getPayPalConfig() {
   const clientId = (process.env.PAYPAL_CLIENT_ID || '').trim();
   const clientSecret = (process.env.PAYPAL_CLIENT_SECRET || '').trim();
   const recipientEmail = (process.env.PAYPAL_RECEIVER_EMAIL || 'th-sportwelt@outlook.de').trim();
-  const mode = process.env.PAYPAL_MODE === 'live' ? 'live' : 'sandbox';
+  // Accept both PAYPAL_MODE (preferred) and PAYPAL_ENV (legacy/common AI Studio secret name).
+  const configuredMode = (
+    process.env.PAYPAL_MODE ||
+    process.env.PAYPAL_ENV ||
+    process.env.PAYPAL_ENVIRONMENT ||
+    ''
+  ).trim().toLowerCase();
+  const mode = configuredMode === 'live' || configuredMode === 'production' ? 'live' : 'sandbox';
   const baseUrl =
     mode === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
 
@@ -271,11 +278,20 @@ async function getPayPalAccessToken(): Promise<{ token: string; baseUrl: string 
     body: 'grant_type=client_credentials',
   });
 
+  const data = (await resp.json()) as {
+    access_token?: string;
+    error?: string;
+    error_description?: string;
+  };
   if (!resp.ok) {
-    throw new Error('Failed to authenticate with PayPal');
+    // Keep the useful PayPal error for server logs without exposing credentials.
+    console.error('[PayPal OAuth]', resp.status, data.error || 'authentication_error', data.error_description || '');
+    throw new Error(
+      data.error_description
+        ? `PayPal authentication failed: ${data.error_description}`
+        : `PayPal authentication failed (HTTP ${resp.status}). Check that the Client ID, Secret, and mode belong to the same PayPal app.`
+    );
   }
-
-  const data = (await resp.json()) as { access_token?: string };
   if (!data.access_token) {
     throw new Error('PayPal access token missing');
   }
@@ -471,9 +487,28 @@ async function startServer() {
         }),
       });
 
-      const orderData = (await orderResp.json()) as { id?: string; message?: string };
+      const orderData = (await orderResp.json()) as {
+        id?: string;
+        name?: string;
+        message?: string;
+        details?: Array<{ issue?: string; description?: string }>;
+        debug_id?: string;
+      };
       if (!orderResp.ok || !orderData.id) {
-        res.status(502).json({ error: 'PayPal-Bestellung konnte nicht erstellt werden.' });
+        const issues = (orderData.details || [])
+          .map((detail) => [detail.issue, detail.description].filter(Boolean).join(': '))
+          .filter(Boolean);
+        const reason = [
+          orderData.name,
+          orderData.message,
+          ...issues,
+        ].filter(Boolean).join(' — ');
+        console.error('[PayPal create order]', orderResp.status, reason || 'Unknown PayPal error', 'debug_id:', orderData.debug_id || 'n/a');
+        res.status(502).json({
+          error: 'PayPal could not create the order.',
+          details: reason || `PayPal returned HTTP ${orderResp.status}. Check the server logs for the PayPal debug ID.`,
+          debugId: orderData.debug_id || null,
+        });
         return;
       }
 
@@ -503,7 +538,11 @@ async function startServer() {
         res.status(400).json({ error: err.message });
         return;
       }
-      res.status(500).json({ error: 'PayPal-Anfrage fehlgeschlagen.' });
+      console.error('[PayPal create order exception]', err instanceof Error ? err.message : 'Unknown error');
+      res.status(500).json({
+        error: 'PayPal order request failed.',
+        details: err instanceof Error ? err.message : 'Unknown server error.',
+      });
     }
   });
 
