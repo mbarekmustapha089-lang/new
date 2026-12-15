@@ -1,0 +1,6 @@
+{
+  "name": "TH Duftatelier — Auto-Duftanhänger & Flaschenduft",
+  "description": "Minimalistischer Online-Shop für individuelle Auto-Duftanhänger mit Ländermotiven (0,70 €) und edle Flaschendüfte (9,90 €), PayPal & Kreditkarte, Live-Sendungsverfolgung und automatischer Rechnungserstellung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

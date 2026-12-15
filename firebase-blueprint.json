@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile with shipping details and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "street": { "type": "string", "maxLength": 200 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "city": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 80 },
+        "preferredLanguage": { "type": "string", "enum": ["de", "en", "tr", "sq", "it", "bs", "pt"] },
+        "pushEnabled": { "type": "boolean" },
+        "emailNotifications": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "preferredLanguage", "pushEnabled", "emailNotifications", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order including items, payment summary, automatic invoice metadata, and live tracking steps.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "shippingStreet": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "shippingPostalCode": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "shippingCity": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shippingCountry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "items": { "type": "array", "description": "Bounded list of purchased fragrance items (max 50)." },
+        "subtotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "vatAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["PayPal", "Kreditkarte"] },
+        "paymentRef": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "paymentStatus": { "type": "string", "enum": ["paid"] },
+        "status": { "type": "string", "enum": ["confirmed", "crafting", "shipped", "out_for_delivery", "delivered"] },
+        "trackingNumber": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "trackingHistory": { "type": "array", "description": "Bounded list of live tracking milestones (max 10)." },
+        "language": { "type": "string", "enum": ["de", "en", "tr", "sq", "it", "bs", "pt"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId", "invoiceNumber", "userId", "customerName", "customerEmail",
+        "shippingStreet", "shippingPostalCode", "shippingCity", "shippingCountry",
+        "items", "subtotal", "shippingCost", "vatAmount", "total",
+        "paymentMethod", "paymentRef", "paymentStatus", "status",
+        "trackingNumber", "trackingHistory", "language", "createdAt", "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Public customer product review without PII.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "language": { "type": "string", "enum": ["de", "en", "tr", "sq", "it", "bs", "pt"] },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "userId", "authorName", "productId", "productTitle", "rating", "comment", "language", "verifiedPurchase", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Order status push and email confirmation records for a customer.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["order_confirmed", "status_update", "invoice_ready", "email_sent"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "channel": { "type": "string", "enum": ["push", "email", "both"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "orderId", "type", "title", "message", "channel", "read", "createdAt"]
+    },
+    "SupportChat": {
+      "title": "SupportChat",
+      "description": "Customer support conversation thread.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "userId", "customerName", "status", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Single message inside a customer support chat thread.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["customer", "support"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "chatId", "senderUid", "senderRole", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and shipping/notification settings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with invoice numbers, payment references, and live tracking."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Publicly readable customer reviews."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Customer order status push and email confirmation log."
+    },
+    "/supportChats/{chatId}": {
+      "schema": { "$ref": "#/entities/SupportChat" },
+      "description": "Parent support chat session owned by a customer."
+    },
+    "/supportChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages belonging to a customer support chat session."
+    }
+  }
+}

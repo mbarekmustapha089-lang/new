@@ -1,0 +1,319 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Startup connection check document
+    match /test/{docId} {
+      allow get: if isValidId(docId);
+      allow list, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'fatih.hilal5454@gmail.com'
+      );
+    }
+
+    function isValidLang(lang) {
+      return lang is string && lang in ['de', 'en', 'tr', 'sq', 'it', 'bs', 'pt'];
+    }
+
+    // --- Entity Validation Blueprints ---
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'preferredLanguage', 'pushEnabled', 'emailNotifications', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'phone', 'street', 'postalCode', 'city', 'country', 'preferredLanguage', 'pushEnabled', 'emailNotifications', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && (!('street' in data) || (data.street is string && data.street.size() <= 200))
+        && (!('postalCode' in data) || (data.postalCode is string && data.postalCode.size() <= 20))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 120))
+        && (!('country' in data) || (data.country is string && data.country.size() <= 80))
+        && isValidLang(data.preferredLanguage)
+        && data.pushEnabled is bool
+        && data.emailNotifications is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderId', 'invoiceNumber', 'userId', 'customerName', 'customerEmail',
+        'shippingStreet', 'shippingPostalCode', 'shippingCity', 'shippingCountry',
+        'items', 'subtotal', 'shippingCost', 'vatAmount', 'total',
+        'paymentMethod', 'paymentRef', 'paymentStatus', 'status',
+        'trackingNumber', 'trackingHistory', 'language', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'orderId', 'invoiceNumber', 'userId', 'customerName', 'customerEmail', 'customerPhone',
+          'shippingStreet', 'shippingPostalCode', 'shippingCity', 'shippingCountry',
+          'items', 'subtotal', 'shippingCost', 'vatAmount', 'total',
+          'paymentMethod', 'paymentRef', 'paymentStatus', 'status',
+          'trackingNumber', 'trackingHistory', 'language', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.orderId)
+        && data.invoiceNumber is string && data.invoiceNumber.size() >= 3 && data.invoiceNumber.size() <= 64
+        && isValidId(data.userId)
+        && (data.userId == request.auth.uid || isAdmin())
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 254
+        && (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 40))
+        && data.shippingStreet is string && data.shippingStreet.size() >= 2 && data.shippingStreet.size() <= 200
+        && data.shippingPostalCode is string && data.shippingPostalCode.size() >= 2 && data.shippingPostalCode.size() <= 20
+        && data.shippingCity is string && data.shippingCity.size() >= 2 && data.shippingCity.size() <= 120
+        && data.shippingCountry is string && data.shippingCountry.size() >= 2 && data.shippingCountry.size() <= 80
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 50 && data.items[0] is map
+        && data.subtotal is number && data.subtotal > 0 && data.subtotal <= 100000
+        && data.shippingCost is number && data.shippingCost >= 0 && data.shippingCost <= 500
+        && data.vatAmount is number && data.vatAmount >= 0 && data.vatAmount <= 50000
+        && data.total is number && data.total > 0 && data.total <= 100500
+        && data.paymentMethod is string && data.paymentMethod in ['PayPal', 'Kreditkarte']
+        && data.paymentRef is string && data.paymentRef.size() >= 4 && data.paymentRef.size() <= 80
+        && data.paymentStatus == 'paid'
+        && data.status is string && data.status in ['confirmed', 'crafting', 'shipped', 'out_for_delivery', 'delivered']
+        && data.trackingNumber is string && data.trackingNumber.size() >= 4 && data.trackingNumber.size() <= 64
+        && data.trackingHistory is list && data.trackingHistory.size() >= 1 && data.trackingHistory.size() <= 10 && data.trackingHistory[0] is map
+        && isValidLang(data.language)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['reviewId', 'userId', 'authorName', 'productId', 'productTitle', 'rating', 'comment', 'language', 'verifiedPurchase', 'createdAt'])
+        && data.keys().hasOnly(['reviewId', 'userId', 'authorName', 'productId', 'productTitle', 'rating', 'comment', 'language', 'verifiedPurchase', 'createdAt'])
+        && isValidId(data.reviewId)
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.productId is string && data.productId.size() >= 1 && data.productId.size() <= 80
+        && data.productTitle is string && data.productTitle.size() >= 1 && data.productTitle.size() <= 120
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 800
+        && isValidLang(data.language)
+        && data.verifiedPurchase is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['notificationId', 'userId', 'orderId', 'type', 'title', 'message', 'channel', 'read', 'createdAt'])
+        && data.keys().hasOnly(['notificationId', 'userId', 'orderId', 'type', 'title', 'message', 'channel', 'read', 'createdAt'])
+        && isValidId(data.notificationId)
+        && isValidId(data.userId)
+        && (data.userId == request.auth.uid || isAdmin())
+        && isValidId(data.orderId)
+        && data.type is string && data.type in ['order_confirmed', 'status_update', 'invoice_ready', 'email_sent']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 500
+        && data.channel is string && data.channel in ['push', 'email', 'both']
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSupportChat(data) {
+      return data.keys().hasAll(['chatId', 'userId', 'customerName', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['chatId', 'userId', 'customerName', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.chatId)
+        && isValidId(data.userId)
+        && (data.userId == request.auth.uid || isAdmin())
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.status is string && data.status in ['open', 'resolved']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSupportMessage(data, chatId) {
+      return data.keys().hasAll(['messageId', 'chatId', 'senderUid', 'senderRole', 'text', 'createdAt'])
+        && data.keys().hasOnly(['messageId', 'chatId', 'senderUid', 'senderRole', 'text', 'createdAt'])
+        && isValidId(data.messageId)
+        && data.chatId == chatId
+        && isValidId(data.senderUid)
+        && data.senderUid == request.auth.uid
+        && data.senderRole is string && data.senderRole in ['customer', 'support']
+        && (data.senderRole == 'customer' || isAdmin())
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isOwner(adminUid);
+      allow list, create, update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (
+          isOwner(userId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'phone', 'street', 'postalCode', 'city', 'country',
+            'preferredLanguage', 'pushEnabled', 'emailNotifications', 'updatedAt'
+          ])
+        ));
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidOrder(incoming())
+        && incoming().orderId == orderId
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'confirmed'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidOrder(incoming())
+        && incoming().orderId == existing().orderId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid &&
+            existing().status != 'delivered' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'trackingHistory', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isValidId(reviewId)
+        && isVerifiedUser()
+        && isValidReview(incoming())
+        && incoming().reviewId == reviewId
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(reviewId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(notificationId)
+        && isVerifiedUser()
+        && isValidNotification(incoming())
+        && incoming().notificationId == notificationId
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(notificationId)
+        && isVerifiedUser()
+        && isValidNotification(incoming())
+        && incoming().notificationId == existing().notificationId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['read'])
+          )
+        );
+      allow delete: if isValidId(notificationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /supportChats/{chatId} {
+      allow get: if isValidId(chatId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(chatId)
+        && isVerifiedUser()
+        && isValidSupportChat(incoming())
+        && incoming().chatId == chatId
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(chatId)
+        && isVerifiedUser()
+        && isValidSupportChat(incoming())
+        && incoming().chatId == existing().chatId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid &&
+            existing().status != 'resolved' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get: if isValidId(chatId) && isValidId(messageId) && isSignedIn() && (
+          get(/databases/$(database)/documents/supportChats/$(chatId)).data.userId == request.auth.uid || isAdmin()
+        );
+        allow list: if isValidId(chatId) && isSignedIn() && (
+          get(/databases/$(database)/documents/supportChats/$(chatId)).data.userId == request.auth.uid || isAdmin()
+        );
+        allow create: if isValidId(chatId) && isValidId(messageId)
+          && isVerifiedUser()
+          && exists(/databases/$(database)/documents/supportChats/$(chatId))
+          && (
+            get(/databases/$(database)/documents/supportChats/$(chatId)).data.userId == request.auth.uid || isAdmin()
+          )
+          && isValidSupportMessage(incoming(), chatId)
+          && incoming().messageId == messageId
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
