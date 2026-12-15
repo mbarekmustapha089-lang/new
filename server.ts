@@ -212,9 +212,11 @@ function getPayPalConfig() {
   const baseUrl =
     mode === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
 
+  const configured = Boolean(clientId && clientSecret);
+
   return {
-    configured: true,
-    clientId: clientId || 'sb',
+    configured,
+    clientId,
     clientSecret,
     recipientEmail,
     mode,
@@ -255,7 +257,7 @@ function getStripeConfig() {
 
 async function getPayPalAccessToken(): Promise<{ token: string; baseUrl: string }> {
   const cfg = getPayPalConfig();
-  if (!cfg.configured) {
+  if (!cfg.configured || !cfg.clientId || !cfg.clientSecret) {
     throw new Error('PAYPAL_NOT_CONFIGURED');
   }
 
@@ -509,12 +511,21 @@ async function startServer() {
     '/api/paypal/orders/:paypalOrderId/capture',
     async (req: AuthenticatedRequest, res: Response) => {
       try {
-        const uid = req.firebaseUser?.uid || `guest_${Date.now()}`;
-
         const rawId = req.params.paypalOrderId;
         const paypalOrderId = typeof rawId === 'string' ? rawId.trim() : '';
         if (!/^[A-Z0-9]{10,32}$/.test(paypalOrderId)) {
           res.status(400).json({ error: 'Ungültige PayPal-Auftragsnummer.' });
+          return;
+        }
+
+        pruneExpiredPendingOrders();
+        const pendingOrder = pendingPayPalOrders.get(paypalOrderId);
+        if (!pendingOrder) {
+          res.status(404).json({ error: 'PayPal-Bestellung ist abgelaufen oder wurde bereits verarbeitet. Bitte starte den Checkout erneut.' });
+          return;
+        }
+        if (req.firebaseUser?.uid && req.firebaseUser.uid !== pendingOrder.uid) {
+          res.status(403).json({ error: 'Diese PayPal-Bestellung gehört zu einem anderen Konto.' });
           return;
         }
 
@@ -560,21 +571,23 @@ async function startServer() {
           return;
         }
 
-        if (purchaseUnit?.custom_id && purchaseUnit.custom_id !== uid) {
-          res.status(403).json({ error: 'Zahlung stimmt nicht mit diesem Konto überein.' });
+        if (purchaseUnit?.custom_id !== pendingOrder.uid) {
+          res.status(403).json({ error: 'Die PayPal-Bestellung konnte nicht eindeutig zugeordnet werden.' });
           return;
         }
-
-        if (capture.amount?.currency_code !== 'EUR') {
-          res.status(402).json({ error: 'Betrag oder Währung stimmt nicht überein.' });
-          return;
-        }
-
-        pendingPayPalOrders.delete(paypalOrderId);
 
         const capturedValue = capture.amount?.value
           ? Number(capture.amount.value).toFixed(2)
           : '0.00';
+        if (
+          capture.amount?.currency_code !== 'EUR' ||
+          capturedValue !== pendingOrder.expectedTotal
+        ) {
+          res.status(402).json({ error: 'Der bezahlte Betrag stimmt nicht mit der Bestellung überein.' });
+          return;
+        }
+
+        pendingPayPalOrders.delete(paypalOrderId);
 
         const payerGiven = captureData.payer?.name?.given_name || '';
         const payerSurname = captureData.payer?.name?.surname || '';
