@@ -24,6 +24,7 @@ const makeUniformNames = (name: string): Record<LanguageCode, string> => ({
   it: name,
   bs: name,
   pt: name,
+  el: name,
 });
 
 export const SCENT_OPTIONS: { id: string; names: Record<LanguageCode, string> }[] = [
@@ -48,6 +49,7 @@ export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, str
       it: 'Rettangolo',
       bs: 'Kvadrat',
       pt: 'Quadrado',
+      el: 'Ορθογώνιο',
     },
   },
   {
@@ -60,6 +62,7 @@ export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, str
       it: 'Auto',
       bs: 'Auto',
       pt: 'Carro',
+      el: 'Αυτοκίνητο',
     },
   },
   {
@@ -72,6 +75,7 @@ export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, str
       it: 'Casa',
       bs: 'Kuća',
       pt: 'Casa',
+      el: 'Σπίτι',
     },
   },
   {
@@ -84,6 +88,7 @@ export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, str
       it: 'Cuore',
       bs: 'Srce',
       pt: 'Coração',
+      el: 'Καρδιά',
     },
   },
   {
@@ -96,6 +101,7 @@ export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, str
       it: 'Maglia',
       bs: 'Dres',
       pt: 'Camisa',
+      el: 'Φανέλα',
     },
   },
 ];
