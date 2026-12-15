@@ -8,7 +8,7 @@ export const LANGUAGE_LABELS: Record<LanguageCode, { label: string; native: stri
   it: { label: 'IT', native: 'Italiano' },
   bs: { label: 'BS', native: 'Bosanski' },
   pt: { label: 'PT', native: 'Português' },
-  el: { label: 'EL', native: 'Ελληνικά' },
+  el: { label: 'GR', native: 'Ελληνικά' },
 };
 
 export interface TranslationBundle {
