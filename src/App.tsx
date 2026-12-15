@@ -486,12 +486,7 @@ export default function App() {
 
       {/* Light-Beige Minimalist Footer */}
       <footer className="bg-[#EDE5D6] border-t border-[#DFD5C5] py-12 text-[#4D4237]">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <p className="font-display text-2xl font-semibold">{SHOP_CONTACT.brandName}</p>
-            <p className="mt-2 text-sm text-[#786B5D] max-w-xs">{t.footer.tagline}</p>
-          </div>
-
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-2 text-sm">
             <p className="font-semibold text-[#4D4237]">{t.footer.contactTitle}</p>
             <a
