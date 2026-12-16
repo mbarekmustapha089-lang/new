@@ -197,7 +197,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       kicker: 'Minimalistische Autodüfte · Handgefertigt in Deutschland',
       title: 'Feine Autodüfte mit deinem Ländermotiv',
       subtitle:
-        'Gestalte individuelle Duftanhänger für Deutschland, Türkei, Albanien, Italien, Griechenland, Bosnien oder Bulgarien ab 0,70 € — oder entdecke unsere edlen Flaschendüfte für 9,90 €.',
+        'Gestalte individuelle Duftanhänger für Deutschland, Türkei, Albanien, Italien, Griechenland, Bosnien oder Bulgarien – oder entdecke unsere edlen Flaschendüfte. Mindestbestellmenge: 10 Stück pro Artikel.',
       ctaPrimary: 'Kollektion entdecken',
       ctaSecondary: 'Motiv gestalten',
       trustLine1: '0,70 € je Motiv-Duftanhänger',
