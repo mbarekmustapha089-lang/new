@@ -21,6 +21,7 @@ import { PersonalizedRecommendations } from './components/PersonalizedRecommenda
 import { ProductImage } from './components/ProductImage';
 import { ReviewsSection } from './components/ReviewsSection';
 import { SupportChatWidget } from './components/SupportChatWidget';
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { SHOP_CONTACT } from './data/products';
 import { LANGUAGE_LABELS, TRANSLATIONS } from './i18n/translations';
 import { OperationType, auth, db, handleFirestoreError } from './lib/firebase';
@@ -67,6 +68,7 @@ export default function App() {
 
   const [showPromo, setShowPromo] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [invoiceOrder, setInvoiceOrder] = useState<OrderRecord | null>(null);
   const [selectedMotifId, setSelectedMotifId] = useState<CountryMotifId>('custom');
@@ -496,9 +498,12 @@ export default function App() {
             <p className="font-semibold text-[#4D4237]">{t.footer.shippingTitle}</p>
             <p className="text-[#786B5D]">{t.footer.shippingText}</p>
             <p className="text-xs text-[#786B5D] pt-2">{t.footer.rights}</p>
+            <button type="button" onClick={() => setIsPrivacyOpen(true)} className="text-sm text-[#786B5D] underline underline-offset-4 hover:text-[#4D4237]">Datenschutzerklärung</button>
           </div>
         </div>
       </footer>
+
+      <PrivacyPolicyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
 
       {/* Shopping Cart Drawer */}
       <CartDrawer
