@@ -315,7 +315,7 @@ function computeCanonicalTotals(rawItems: unknown): ValidatedTotals {
     const productId = typeof raw.productId === 'string' ? raw.productId.trim() : '';
     const qty = typeof raw.quantity === 'number' ? raw.quantity : Number(raw.quantity);
 
-    if (!Number.isInteger(qty) || qty < 1 || qty > 500) {
+    if (!Number.isInteger(qty) || qty < 10 || qty > 500) {
       throw new Error('Invalid item quantity');
     }
 
@@ -324,8 +324,8 @@ function computeCanonicalTotals(rawItems: unknown): ValidatedTotals {
     } else if (VALID_CARD_IDS.has(productId)) {
       subtotal += CARD_UNIT_PRICE * qty;
     } else if (VALID_CUSTOM_CARD_IDS.has(productId)) {
-      if (qty < 100) {
-        throw new Error('Custom graphic motif requires minimum 100 pieces');
+      if (qty < 10) {
+        throw new Error('Minimum order quantity is 10 pieces');
       }
       subtotal += CARD_UNIT_PRICE * qty;
     } else {
