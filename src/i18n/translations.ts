@@ -358,7 +358,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       tagline: 'Minimalistische Auto-Duftanhänger mit Ländermotiven und feine Glasflakons.',
       contactTitle: 'Direktkontakt & Support',
       shippingTitle: 'Versand & Zahlung',
-      shippingText: 'Kostenloser Versand ab 50,00 € · PayPal & Kreditkarte · Automatische Rechnungserstellung.',
+      shippingText: 'Kostenloser Versand ab 50,00 € · PayPal & Kreditkarte',
       languagesTitle: 'Verfügbare Sprachen',
       rights: 'th-sportwelt@outlook.de · WhatsApp 0176 57940581',
     },
