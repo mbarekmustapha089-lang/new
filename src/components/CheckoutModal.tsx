@@ -396,15 +396,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             country: orderPayload.shippingCountry, total: orderPayload.total, items: orderItems,
           }),
         });
-        const emailResult = await emailResp.json() as { sent?: boolean; error?: string };
+        const emailResult = await emailResp.json() as { sent?: boolean; customerSent?: boolean; error?: string };
         const notificationId = `notif_${now}_mail`;
         await setDoc(doc(db, 'notifications', notificationId), {
           notificationId, userId, orderId,
           type: emailResult.sent ? 'email_sent' : 'email_failed',
           title: emailResult.sent ? 'Bestellbenachrichtigung versendet' : 'E-Mail-Versand fehlgeschlagen',
-          message: emailResult.sent
-            ? 'Die Bestellbenachrichtigung wurde an th-sportwelt@outlook.de versendet.'
-            : (emailResult.error || 'E-Mail-Versand nicht möglich. Bitte E-Mail-Einstellungen prüfen.'),
+          message: [emailResult.sent ? 'Shop-Benachrichtigung versendet.' : 'Shop-Benachrichtigung fehlgeschlagen.', emailResult.customerSent ? 'Kundenbestätigung versendet.' : 'Kundenbestätigung fehlgeschlagen.', emailResult.error || ''].filter(Boolean).join(' '),
           channel: 'email', read: false, createdAt: serverTimestamp(),
         });
       } catch (emailError) {
