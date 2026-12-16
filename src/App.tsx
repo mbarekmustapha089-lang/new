@@ -408,15 +408,12 @@ export default function App() {
             {/* Full-Width 3-Column Trust Strip below Hero Split */}
             <div className="mt-10 pt-8 border-t border-[#E4DAC9] grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#4D4237]">
               <div className="flex items-center justify-between md:justify-start md:gap-3">
-                <span className="font-mono text-xs text-[#786B5D]">01</span>
                 <span className="font-medium">{t.hero.trustLine1}</span>
               </div>
               <div className="flex items-center justify-between md:justify-start md:gap-3">
-                <span className="font-mono text-xs text-[#786B5D]">02</span>
                 <span className="font-medium">{t.hero.trustLine2}</span>
               </div>
               <div className="flex items-center justify-between md:justify-start md:gap-3">
-                <span className="font-mono text-xs text-[#786B5D]">03</span>
                 <span className="font-medium">{t.hero.trustLine3}</span>
               </div>
             </div>
