@@ -888,6 +888,93 @@ async function startServer() {
   );
 
 
+
+  // Send a paid-order notification to the shop owner. The Resend API key stays server-side.
+  app.post('/api/orders/notify', async (req: Request, res: Response) => {
+    try {
+      const apiKey = (process.env.RESEND_API_KEY || '').trim();
+      const from = (process.env.RESEND_FROM_EMAIL || '').trim();
+      if (!apiKey || !from) {
+        res.status(503).json({ error: 'E-Mail-Versand ist noch nicht eingerichtet. RESEND_API_KEY und RESEND_FROM_EMAIL fehlen.' });
+        return;
+      }
+
+      const body = req.body as {
+        orderId?: unknown; invoiceNumber?: unknown; paymentMethod?: unknown;
+        paymentRef?: unknown; customerName?: unknown; customerEmail?: unknown;
+        customerPhone?: unknown; street?: unknown; postalCode?: unknown;
+        city?: unknown; country?: unknown; total?: unknown; items?: unknown;
+      };
+      const str = (v: unknown, max: number) => typeof v === 'string' ? v.trim().slice(0, max) : '';
+      const orderId = str(body.orderId, 100);
+      const customerName = str(body.customerName, 120);
+      const customerEmail = str(body.customerEmail, 254);
+      const paymentMethod = str(body.paymentMethod, 30);
+      const paymentRef = str(body.paymentRef, 100);
+      const total = Number(body.total);
+      const items = Array.isArray(body.items) ? body.items.slice(0, 50) as Array<Record<string, unknown>> : [];
+      if (!orderId || customerName.length < 2 || !customerEmail.includes('@') ||
+          !['PayPal', 'Kreditkarte'].includes(paymentMethod) || !paymentRef ||
+          !Number.isFinite(total) || total <= 0 || items.length === 0) {
+        res.status(400).json({ error: 'Ungültige Bestelldaten.' });
+        return;
+      }
+
+      // Confirm the payment with the payment provider before sending any notification.
+      if (paymentMethod === 'Kreditkarte') {
+        const cfg = getStripeConfig();
+        const check = await fetch('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(paymentRef), {
+          headers: { Authorization: 'Bearer ' + cfg.secretKey },
+        });
+        const pi = await check.json() as { status?: string; currency?: string; amount_received?: number };
+        if (!check.ok || pi.status !== 'succeeded' || pi.currency !== 'eur' ||
+            pi.amount_received !== Math.round(total * 100)) {
+          res.status(402).json({ error: 'Die Kartenzahlung konnte serverseitig nicht bestätigt werden.' });
+          return;
+        }
+      } else {
+        const { token, baseUrl } = await getPayPalAccessToken();
+        const check = await fetch(baseUrl + '/v2/payments/captures/' + encodeURIComponent(paymentRef), {
+          headers: { Authorization: 'Bearer ' + token },
+        });
+        const capture = await check.json() as { status?: string; amount?: { currency_code?: string; value?: string } };
+        if (!check.ok || capture.status !== 'COMPLETED' || capture.amount?.currency_code !== 'EUR' ||
+            Number(capture.amount.value).toFixed(2) !== total.toFixed(2)) {
+          res.status(402).json({ error: 'Die PayPal-Zahlung konnte serverseitig nicht bestätigt werden.' });
+          return;
+        }
+      }
+
+      const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]!));
+      const itemLines = items.map(item =>
+        '<li>' + esc(item.title) + ' — Menge: ' + esc(item.quantity) +
+        ' — ' + esc(item.totalPrice) + ' €</li>'
+      ).join('');
+      const address = [body.street, body.postalCode, body.city, body.country].map(v => str(v, 200)).filter(Boolean).join(', ');
+      const html = '<h2>Neue bezahlte Bestellung</h2><p><b>Bestellnummer:</b> ' + esc(orderId) +
+        '<br><b>Rechnung:</b> ' + esc(body.invoiceNumber) + '<br><b>Kunde:</b> ' + esc(customerName) +
+        '<br><b>E-Mail:</b> ' + esc(customerEmail) + '<br><b>Telefon:</b> ' + esc(str(body.customerPhone, 40)) +
+        '<br><b>Lieferadresse:</b> ' + esc(address) + '<br><b>Zahlungsart:</b> ' + esc(paymentMethod) +
+        '<br><b>Zahlungsreferenz:</b> ' + esc(paymentRef) + '<br><b>Gesamt:</b> ' + total.toFixed(2) + ' €</p><h3>Artikel</h3><ul>' +
+        itemLines + '</ul>';
+      const mail = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to: ['th-sportwelt@outlook.de'], subject: 'Neue Bestellung ' + orderId, html }),
+      });
+      const mailData = await mail.json() as { id?: string; message?: string };
+      if (!mail.ok) {
+        console.error('[Order email]', mail.status, mailData.message || 'Resend request failed');
+        res.status(502).json({ error: 'Die Bestell-E-Mail konnte nicht versendet werden.' });
+        return;
+      }
+      res.json({ sent: true, emailId: mailData.id || null });
+    } catch (error) {
+      console.error('[Order email exception]', error instanceof Error ? error.message : 'Unknown error');
+      res.status(500).json({ error: 'Fehler beim Versand der Bestell-E-Mail.' });
+    }
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
