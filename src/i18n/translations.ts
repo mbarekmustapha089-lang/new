@@ -9,6 +9,8 @@ export const LANGUAGE_LABELS: Record<LanguageCode, { label: string; native: stri
   bs: { label: 'BS', native: 'Bosanski' },
   pt: { label: 'PT', native: 'Português' },
   el: { label: 'GR', native: 'Ελληνικά' },
+  fa: { label: 'FA', native: 'دری' },
+  ar: { label: 'AR', native: 'العربية' },
 };
 
 export interface TranslationBundle {
@@ -183,7 +185,7 @@ export interface TranslationBundle {
   };
 }
 
-export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
+const BASE_TRANSLATIONS: Record<Exclude<LanguageCode, 'fa' | 'ar'>, TranslationBundle> = {
   de: {
     nav: {
       collection: 'Kollektion',
@@ -1525,3 +1527,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
   },
 
 };
+
+// Dari and Arabic use the English bundle as a complete fallback, with key interface labels localized.
+const dariBundle: TranslationBundle = {
+  ...BASE_TRANSLATIONS.en,
+  nav: { collection: 'مجموعه', configurator: 'طراحی', account: 'حساب و پیگیری', reviews: 'نظرها', cart: 'سبد خرید' },
+  promoBanner: 'ارسال رایگان برای سفارش‌های بالای ۵۰ یورو',
+  hero: { ...BASE_TRANSLATIONS.en.hero, kicker: 'خوشبوکننده‌های خودرو · ساخته‌شده در آلمان', title: 'خوشبوکننده خودرو با طرح دلخواه شما', subtitle: 'آویزهای خوشبوکننده خودرو را با طرح دلخواه خود سفارش دهید. حداقل سفارش: ۱۰ عدد از هر محصول.', ctaPrimary: 'مشاهده محصولات', ctaSecondary: 'طراحی طرح' },
+  catalog: { ...BASE_TRANSLATIONS.en.catalog, sectionTitle: 'مجموعه خوشبوکننده‌ها', addToCart: 'افزودن به سبد خرید', added: 'اضافه شد' },
+  cart: { ...BASE_TRANSLATIONS.en.cart, title: 'سبد خرید', emptyTitle: 'سبد خرید شما خالی است', checkoutBtn: 'ادامه برای پرداخت', remove: 'حذف' },
+  footer: { ...BASE_TRANSLATIONS.en.footer, languagesTitle: 'زبان‌ها' },
+};
+const arabicBundle: TranslationBundle = {
+  ...BASE_TRANSLATIONS.en,
+  nav: { collection: 'المجموعة', configurator: 'التصميم', account: 'الحساب والتتبع', reviews: 'التقييمات', cart: 'سلة التسوق' },
+  promoBanner: 'شحن مجاني للطلبات التي تزيد عن ٥٠ يورو',
+  hero: { ...BASE_TRANSLATIONS.en.hero, kicker: 'عطور السيارات · صُنعت في ألمانيا', title: 'عطور سيارات بتصميم بلدك المفضل', subtitle: 'صمّم معطرات سيارات بتصميمك الخاص. الحد الأدنى للطلب: ١٠ قطع من كل منتج.', ctaPrimary: 'اكتشف المجموعة', ctaSecondary: 'صمّم الآن' },
+  catalog: { ...BASE_TRANSLATIONS.en.catalog, sectionTitle: 'مجموعة العطور', addToCart: 'أضف إلى السلة', added: 'تمت الإضافة' },
+  cart: { ...BASE_TRANSLATIONS.en.cart, title: 'سلة التسوق', emptyTitle: 'سلة التسوق فارغة', checkoutBtn: 'إتمام الشراء', remove: 'إزالة' },
+  footer: { ...BASE_TRANSLATIONS.en.footer, languagesTitle: 'اللغات المتاحة' },
+};
+export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = { ...BASE_TRANSLATIONS, fa: dariBundle, ar: arabicBundle };
