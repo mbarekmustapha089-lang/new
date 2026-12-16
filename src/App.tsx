@@ -431,6 +431,15 @@ export default function App() {
           onAddToCart={handleAddToCart}
         />
 
+        {/* Customer Reviews */}
+        <ReviewsSection
+          user={user}
+          reviews={reviews}
+          lang={lang}
+          t={t}
+          hasPurchased={false}
+        />
+
         {/* Atelier Craftsmanship Visual Rest Section */}
         <section className="py-14 border-t border-[#E4DAC9] bg-[#F1EAE0]">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
