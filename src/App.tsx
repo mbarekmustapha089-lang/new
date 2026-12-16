@@ -10,7 +10,7 @@ import {
   query,
   where,
 } from 'firebase/firestore';
-import { Globe, Mail, MessageCircle, ShoppingBag, X } from 'lucide-react';
+import { Globe, Mail, MessageCircle, ShoppingBag } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogSection } from './components/CatalogSection';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -66,8 +66,7 @@ export default function App() {
     }
   });
 
-  const [showPromo, setShowPromo] = useState(true);
-  const [isCartOpen, setIsCartOpen] = useState(false);
+    const [isCartOpen, setIsCartOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [invoiceOrder, setInvoiceOrder] = useState<OrderRecord | null>(null);
@@ -276,19 +275,9 @@ export default function App() {
   return (
     <div id="top" className="min-h-screen bg-[#F6F1E7] text-[#4D4237] flex flex-col">
       {/* Slim Dismissible Promo Strip (<= 40px, light beige, no dark accent) */}
-      {showPromo && (
-        <div className="bg-[#EDE5D6] border-b border-[#DFD5C5] px-4 py-2 text-xs text-[#4D4237] flex items-center justify-center relative">
-          <p className="text-center pr-8 truncate">{t.promoBanner}</p>
-          <button
-            type="button"
-            onClick={() => setShowPromo(false)}
-            aria-label="Hinweis schließen"
-            className="absolute right-3 p-1 text-[#786B5D] hover:text-[#4D4237]"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
+      <div className="bg-[#EDE5D6] border-b border-[#DFD5C5] px-4 py-2 text-xs text-[#4D4237] flex items-center justify-center">
+        <p className="text-center truncate">{t.promoBanner}</p>
+      </div>
 
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur-sm border-b border-[#E4DAC9]">
