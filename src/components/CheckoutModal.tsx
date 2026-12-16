@@ -895,9 +895,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <p className="font-display text-2xl font-semibold text-[#4D4237]">
                   {confirmedOrder.invoiceNumber}
                 </p>
-                <p className="text-sm text-[#786B5D]">
-                  {t.checkout.emailSentNotice.replace('{email}', confirmedOrder.customerEmail)}
-                </p>
                 <div className="pt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-[#4D4237] font-mono">
                   <span>{confirmedOrder.trackingNumber}</span>
                   <span>·</span>
