@@ -316,12 +316,6 @@ export default function App() {
               {t.nav.configurator}
             </a>
             <a
-              href="#konto"
-              className="hover:text-[#4D4237] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              {t.nav.account}
-            </a>
-            <a
               href="#bewertungen"
               className="hover:text-[#4D4237] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
