@@ -242,7 +242,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     cart: {
       title: 'Dein Warenkorb',
       emptyTitle: 'Dein Warenkorb ist noch leer',
-      emptyDesc: 'Füge Ländermotiv-Anhänger für 0,70 € oder Flaschendüfte für 9,90 € hinzu.',
+      emptyDesc: '',
       freeShippingUnlocked: 'Gratis-Versand freigeschaltet (ab 50,00 €)',
       freeShippingRemaining: 'Noch {amount} bis zum kostenlosen Versand',
       subtotal: 'Zwischensumme',
