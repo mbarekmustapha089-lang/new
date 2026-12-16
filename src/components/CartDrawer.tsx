@@ -145,7 +145,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <div className="inline-flex items-center border border-[#DFD5C5] rounded-lg bg-[#F6F1E7]">
                       <button
                         type="button"
-                        disabled={item.motifId === 'custom' && item.quantity <= 100}
+                        disabled={item.quantity <= 10}
                         onClick={() => onUpdateQty(item.cartItemId, -1)}
                         className="p-1.5 text-[#4D4237] hover:bg-[#EDE5D6] rounded-l-lg disabled:opacity-40 disabled:cursor-not-allowed"
                         aria-label="Menge verringern"
