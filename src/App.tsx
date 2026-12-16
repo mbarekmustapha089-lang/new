@@ -219,7 +219,7 @@ export default function App() {
   const handleAddToCart = (incoming: Omit<CartItem, 'cartItemId'>) => {
     const normalizedIncoming =
       incoming.motifId === 'custom'
-        ? { ...incoming, quantity: Math.max(100, incoming.quantity) }
+        ? { ...incoming, quantity: Math.max(10, incoming.quantity) }
         : incoming;
 
     setCart((prev) => {
@@ -256,9 +256,9 @@ export default function App() {
           if (item.cartItemId !== cartItemId) return item;
           const nextQty = item.quantity + delta;
           if (item.motifId === 'custom') {
-            return { ...item, quantity: Math.min(500, Math.max(100, nextQty)) };
+            return { ...item, quantity: Math.min(500, Math.max(10, nextQty)) };
           }
-          return { ...item, quantity: Math.min(500, nextQty) };
+          return { ...item, quantity: Math.min(500, Math.max(10, nextQty)) };
         })
         .filter((item) => item.quantity > 0)
     );
