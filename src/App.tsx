@@ -86,6 +86,7 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(LANG_STORAGE_KEY, lang);
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' || lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
   useEffect(() => {
