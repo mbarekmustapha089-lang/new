@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { User } from 'firebase/auth';
-import { doc, serverTimestamp, writeBatch } from 'firebase/firestore';
+import { doc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { Check, CheckCircle2, Copy, CreditCard, ExternalLink, FileText, Lock, Mail, Truck, X } from 'lucide-react';
 import {
   FREE_SHIPPING_THRESHOLD,
@@ -366,8 +366,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       };
 
       const notifOrderId = `notif_${now}_ord`;
-      const notifEmailId = `notif_${now}_mail`;
-
       const batch = writeBatch(db);
       batch.set(doc(db, 'orders', orderId), orderPayload);
 
@@ -383,19 +381,35 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         createdAt: serverTimestamp(),
       });
 
-      batch.set(doc(db, 'notifications', notifEmailId), {
-        notificationId: notifEmailId,
-        userId,
-        orderId,
-        type: 'email_sent',
-        title: `E-Mail-Bestätigung & Rechnung ${invoiceNumber}`,
-        message: `Automatische Bestellbestätigung an ${params.shipping.customerEmail.trim()} (Kopie: th-sportwelt@outlook.de) zugestellt.`,
-        channel: 'email',
-        read: false,
-        createdAt: serverTimestamp(),
-      });
-
       await batch.commit();
+
+      // Notify the shop owner only after the order is saved and the payment is confirmed.
+      try {
+        const emailResp = await fetch('/api/orders/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId, invoiceNumber, paymentMethod: params.method, paymentRef: params.paymentRef,
+            customerName: orderPayload.customerName, customerEmail: orderPayload.customerEmail,
+            customerPhone: orderPayload.customerPhone, street: orderPayload.shippingStreet,
+            postalCode: orderPayload.shippingPostalCode, city: orderPayload.shippingCity,
+            country: orderPayload.shippingCountry, total: orderPayload.total, items: orderItems,
+          }),
+        });
+        const emailResult = await emailResp.json() as { sent?: boolean; error?: string };
+        const notificationId = `notif_${now}_mail`;
+        await setDoc(doc(db, 'notifications', notificationId), {
+          notificationId, userId, orderId,
+          type: emailResult.sent ? 'email_sent' : 'email_failed',
+          title: emailResult.sent ? 'Bestellbenachrichtigung versendet' : 'E-Mail-Versand fehlgeschlagen',
+          message: emailResult.sent
+            ? 'Die Bestellbenachrichtigung wurde an th-sportwelt@outlook.de versendet.'
+            : (emailResult.error || 'E-Mail-Versand nicht möglich. Bitte E-Mail-Einstellungen prüfen.'),
+          channel: 'email', read: false, createdAt: serverTimestamp(),
+        });
+      } catch (emailError) {
+        console.error('Order notification email failed:', emailError);
+      }
 
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         new Notification('Bestellung bestätigt', {
