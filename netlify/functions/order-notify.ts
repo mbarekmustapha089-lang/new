@@ -6,17 +6,19 @@ const json = (statusCode: number, body: Record<string, unknown>) => ({
   body: JSON.stringify(body),
 });
 
-export default async (req: Request) => {
-  if (req.method !== "POST") return json(405, { error: "Method not allowed." });
+type NetlifyEvent = { httpMethod: string; body: string | null };
+
+export const handler = async (event: NetlifyEvent) => {
+  if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed." });
 
   try {
-    const resendKey = (Netlify.env.get("RESEND_API_KEY") || "").trim();
-    const from = (Netlify.env.get("RESEND_FROM_EMAIL") || "").trim();
+    const resendKey = (process.env."RESEND_API_KEY") || "").trim();
+    const from = (process.env."RESEND_FROM_EMAIL") || "").trim();
     if (!resendKey || !from) {
       return json(503, { error: "E-Mail-Versand ist noch nicht eingerichtet. Bitte RESEND_API_KEY und RESEND_FROM_EMAIL in Netlify hinterlegen." });
     }
 
-    const body = await req.json() as {
+    const body = JSON.parse(event.body || "{}") as {
       orderId?: unknown; invoiceNumber?: unknown; paymentMethod?: unknown;
       paymentRef?: unknown; customerName?: unknown; customerEmail?: unknown;
       customerPhone?: unknown; street?: unknown; postalCode?: unknown;
@@ -39,7 +41,7 @@ export default async (req: Request) => {
 
     // Verify the actual captured/settled payment before sending an order email.
     if (paymentMethod === "Kreditkarte") {
-      const secret = (Netlify.env.get("STRIPE_SECRET_KEY") || "").trim();
+      const secret = (process.env."STRIPE_SECRET_KEY") || "").trim();
       if (!secret.startsWith("sk_")) return json(503, { error: "Stripe ist serverseitig nicht korrekt eingerichtet." });
       const response = await fetch("https://api.stripe.com/v1/payment_intents/" + encodeURIComponent(paymentRef), {
         headers: { Authorization: "Bearer " + secret },
@@ -50,9 +52,9 @@ export default async (req: Request) => {
         return json(402, { error: "Die Kartenzahlung konnte nicht bestätigt werden." });
       }
     } else {
-      const clientId = (Netlify.env.get("PAYPAL_CLIENT_ID") || "").trim();
-      const clientSecret = (Netlify.env.get("PAYPAL_CLIENT_SECRET") || "").trim();
-      const mode = (Netlify.env.get("PAYPAL_MODE") || Netlify.env.get("PAYPAL_ENV") || "sandbox").trim().toLowerCase();
+      const clientId = (process.env."PAYPAL_CLIENT_ID") || "").trim();
+      const clientSecret = (process.env."PAYPAL_CLIENT_SECRET") || "").trim();
+      const mode = (process.env."PAYPAL_MODE") || process.env."PAYPAL_ENV") || "sandbox").trim().toLowerCase();
       if (!clientId || !clientSecret) return json(503, { error: "PayPal ist serverseitig nicht korrekt eingerichtet." });
       const base = mode === "live" || mode === "production" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";
       const basic = Buffer.from(clientId + ":" + clientSecret).toString("base64");
