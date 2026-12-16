@@ -945,7 +945,9 @@ async function startServer() {
         }
       }
 
-      const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]!));
+      const esc = (v: unknown) => String(v ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const itemLines = items.map(item =>
         '<li>' + esc(item.title) + ' — Menge: ' + esc(item.quantity) +
         ' — ' + esc(item.totalPrice) + ' €</li>'
