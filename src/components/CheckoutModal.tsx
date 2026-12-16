@@ -385,7 +385,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
       // Notify the shop owner only after the order is saved and the payment is confirmed.
       try {
-        const emailResp = await fetch('/api/orders/notify', {
+        const emailResp = await fetch('/.netlify/functions/order-notify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
