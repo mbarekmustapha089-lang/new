@@ -178,7 +178,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                             motifId: motif.id,
                             scent: chosenScentName,
                             unitPrice: motif.unitPrice,
-                            quantity: 1,
+                            quantity: 10,
                             imageUrl: motif.imageUrl,
                           });
                           triggerAddedFeedback(motif.productId);
@@ -296,7 +296,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           title: bottle.name[lang],
                           scent: chosenBottleScentName,
                           unitPrice: bottle.unitPrice,
-                          quantity: 1,
+                          quantity: 10,
                           imageUrl: bottle.imageUrl,
                         });
                         triggerAddedFeedback(bottle.id);
