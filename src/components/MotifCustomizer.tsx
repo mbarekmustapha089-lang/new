@@ -30,11 +30,11 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
   const [selectedShape, setSelectedShape] = useState<HangerShapeId>('viereck');
   const [selectedScentId, setSelectedScentId] = useState<string>(SCENT_OPTIONS[0].id);
   const [customImageUrl, setCustomImageUrl] = useState<string>('');
-  const [quantity, setQuantity] = useState<number>(100);
+  const [quantity, setQuantity] = useState<number>(10);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const minQuantity = 100;
+  const minQuantity = 10;
   const effectiveQuantity = Math.max(minQuantity, Math.min(500, quantity));
 
   const selectedScent = SCENT_OPTIONS.find((s) => s.id === selectedScentId) ?? SCENT_OPTIONS[0];
@@ -48,7 +48,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
       if (typeof reader.result === 'string') {
         setCustomImageUrl(reader.result);
         onSelectMotifId('custom');
-        setQuantity((q) => Math.max(100, q));
+        setQuantity((q) => Math.max(10, q));
       }
     };
     reader.readAsDataURL(file);
@@ -125,7 +125,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                       onClick={() => {
                         setSelectedShape(shape.id);
                         onSelectMotifId('custom');
-                        setQuantity((q) => Math.max(100, q));
+                        setQuantity((q) => Math.max(10, q));
                       }}
                       className={`inline-flex items-center justify-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap ${
                         isActive
@@ -241,7 +241,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                 </div>
 
                 <div className="hidden sm:flex items-center gap-1.5">
-                  {[100, 150, 250].map((preset) => (
+                  {[10, 50, 100].map((preset) => (
                     <button
                       key={preset}
                       type="button"
