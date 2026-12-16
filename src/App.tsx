@@ -60,7 +60,15 @@ export default function App() {
       const raw = localStorage.getItem(CART_STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      // Migrate saved cart entries from the former €2.99 price to €0.70.
+      // Other product prices (including bottle perfumes) remain unchanged.
+      return Array.isArray(parsed)
+        ? parsed.map((item) =>
+            item && Number(item.unitPrice) === 2.99
+              ? { ...item, unitPrice: 0.7 }
+              : item
+          )
+        : [];
     } catch {
       return [];
     }
