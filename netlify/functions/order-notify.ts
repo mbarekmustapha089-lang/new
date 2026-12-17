@@ -8,6 +8,94 @@ const json = (statusCode: number, body: Record<string, unknown>) => ({
 
 type NetlifyEvent = { httpMethod: string; body: string | null };
 
+const makeReceiptPdf = (data: {
+  invoiceNumber: string; orderId: string; customerName: string; customerEmail: string;
+  address: string; paymentMethod: string; paymentRef: string;
+  items: OrderItem[]; subtotal: number; shippingCost: number; vatAmount: number; total: number;
+}) => {
+  const ascii = (value: unknown) => String(value ?? "")
+    .replace(/€/g, "EUR").replace(/ß/g, "ss").replace(/ä/g, "ae")
+    .replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae")
+    .replace(/Ö/g, "Oe").replace(/Ü/g, "Ue")
+    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^\\x20-\\x7E]/g, "?");
+  const pdfEscape = (value: string) => value.replace(/\\\\/g, "\\\\\\\\").replace(/\\(/g, "\\\\(").replace(/\\)/g, "\\\\)");
+  const wrap = (value: string, width = 88) => {
+    const words = ascii(value).split(/\\s+/);
+    const lines: string[] = [];
+    let line = "";
+    for (const word of words) {
+      if (line && (line + " " + word).length > width) { lines.push(line); line = word; }
+      else line = line ? line + " " + word : word;
+    }
+    if (line) lines.push(line);
+    return lines.length ? lines : [""];
+  };
+  const money = (value: number) => value.toFixed(2) + " EUR";
+  const lines: string[] = [
+    "otofuem.com",
+    "ZAHLUNGSBELEG",
+    "",
+    "Rechnungsnummer: " + data.invoiceNumber,
+    "Bestellnummer: " + data.orderId,
+    "Zahlungsart: " + data.paymentMethod,
+    "Zahlungsreferenz: " + data.paymentRef,
+    "",
+    "Kunde: " + data.customerName,
+    "E-Mail: " + data.customerEmail,
+    "Lieferadresse: " + data.address,
+    "",
+    "ARTIKEL",
+    "---------------------------------------------------------------",
+  ];
+  for (const item of data.items) {
+    lines.push(...wrap(String(item.title || "Artikel") + " | Menge: " + String(item.quantity || 0) +
+      " | Gesamt: " + money(Number(item.totalPrice || 0))));
+  }
+  lines.push(
+    "---------------------------------------------------------------",
+    "Zwischensumme: " + money(data.subtotal),
+    "Versandkosten: " + money(data.shippingCost),
+    "Enthaltene MwSt. (laut Bestelldaten): " + money(data.vatAmount),
+    "GESAMTBETRAG BEZAHLT: " + money(data.total),
+    "",
+    "Vielen Dank fuer Ihren Einkauf bei otofuem.com!",
+    "Dieser Beleg bestaetigt die vom Zahlungsanbieter bestaetigte Zahlung."
+  );
+  const pages: string[][] = [];
+  for (let i = 0; i < lines.length; i += 38) pages.push(lines.slice(i, i + 38));
+  const objects: string[] = [];
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+  const pageRefs: string[] = [];
+  pages.forEach((pageLines, index) => {
+    const pageId = 4 + index * 2;
+    const streamId = pageId + 1;
+    pageRefs.push(pageId + " 0 R");
+    let stream = "BT\n/F1 10 Tf\n50 790 Td\n14 TL\n";
+    pageLines.forEach((line, lineIndex) => {
+      if (lineIndex > 0) stream += "T*\n";
+      stream += "(" + pdfEscape(line) + ") Tj\n";
+    });
+    stream += "ET";
+    objects[pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents " + streamId + " 0 R >>";
+    objects[streamId] = "<< /Length " + Buffer.byteLength(stream, "ascii") + " >>\nstream\n" + stream + "\nendstream";
+  });
+  objects[2] = "<< /Type /Pages /Kids [" + pageRefs.join(" ") + "] /Count " + pages.length + " >>";
+  let pdf = "%PDF-1.4\n%otofoem\n";
+  const offsets = [0];
+  for (let id = 1; id < objects.length; id++) {
+    offsets[id] = Buffer.byteLength(pdf, "ascii");
+    pdf += id + " 0 obj\n" + objects[id] + "\nendobj\n";
+  }
+  const xrefOffset = Buffer.byteLength(pdf, "ascii");
+  pdf += "xref\n0 " + objects.length + "\n0000000000 65535 f \n";
+  for (let id = 1; id < objects.length; id++) pdf += String(offsets[id]).padStart(10, "0") + " 00000 n \n";
+  pdf += "trailer\n<< /Size " + objects.length + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+  return Buffer.from(pdf, "ascii");
+};
+
+
 export const handler = async (event: NetlifyEvent) => {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed." });
 
@@ -103,7 +191,9 @@ export const handler = async (event: NetlifyEvent) => {
       "<br><b>E-Mail:</b> " + esc(customerEmail) + "<br><b>Telefon:</b> " + esc(body.customerPhone) +
       "<br><b>Zahlungsreferenz:</b> " + esc(paymentRef) + "</p>" + commonDetails;
 
-    const sendEmail = async (to: string, subject: string, html: string) => {
+    const receiptPdf = makeReceiptPdf({ invoiceNumber, orderId, customerName, customerEmail, address, paymentMethod, paymentRef, items, subtotal, shippingCost, vatAmount, total });
+
+    const sendEmail = async (to: string, subject: string, html: string, attachments?: Array<{ filename: string; content: string }>) => {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -111,7 +201,7 @@ export const handler = async (event: NetlifyEvent) => {
           "Content-Type": "application/json",
           "Idempotency-Key": "order-" + orderId + "-" + (to === customerEmail ? "customer" : "owner"),
         },
-        body: JSON.stringify({ from, to: [to], reply_to: "th-sportwelt@outlook.de", subject, html }),
+        body: JSON.stringify({ from, to: [to], reply_to: "th-sportwelt@outlook.de", subject, html, ...(attachments?.length ? { attachments } : {}) }),
       });
       const result = await response.json() as { id?: string; message?: string };
       if (!response.ok) throw new Error(result.message || "Resend request failed (" + response.status + ")");
@@ -120,7 +210,7 @@ export const handler = async (event: NetlifyEvent) => {
 
     // Attempt both messages independently: a failure for one recipient must not prevent the other.
     const [customerResult, ownerResult] = await Promise.allSettled([
-      sendEmail(customerEmail, "Deine AutoDuft-Bestellung " + orderId + " ist bestätigt", customerHtml),
+      sendEmail(customerEmail, "Deine AutoDuft-Bestellung " + orderId + " ist bestätigt", customerHtml, [{ filename: "Zahlungsbeleg-" + invoiceNumber + ".pdf", content: receiptPdf.toString("base64") }]),
       sendEmail("th-sportwelt@outlook.de", "Neue Bestellung " + orderId + " – AutoDuft", ownerHtml),
     ]);
     const customerSent = customerResult.status === "fulfilled";
