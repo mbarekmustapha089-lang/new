@@ -1057,7 +1057,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         </>
                       ) : (
                         <div className="rounded-xl bg-[#F6F1E7] border border-[#DFD5C5] p-3.5 text-xs text-[#786B5D]">
-                          Kreditkartenzahlung ist noch nicht aktiviert. Der Shop benötigt einen gültigen Stripe-Schlüssel in den Netlify-Umgebungsvariablen.
+                          Kreditkartenzahlung ist noch nicht aktiviert. Auf dem Zahlungsserver müssen ein passender Stripe-Publishable-Key und Secret-/Restricted-Key hinterlegt sein.
                         </div>
                       )}
                     </div>
