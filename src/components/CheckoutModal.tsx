@@ -393,7 +393,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             customerName: orderPayload.customerName, customerEmail: orderPayload.customerEmail,
             customerPhone: orderPayload.customerPhone, street: orderPayload.shippingStreet,
             postalCode: orderPayload.shippingPostalCode, city: orderPayload.shippingCity,
-            country: orderPayload.shippingCountry, total: orderPayload.total, items: orderItems,
+            country: orderPayload.shippingCountry, subtotal: orderPayload.subtotal, shippingCost: orderPayload.shippingCost, vatAmount: orderPayload.vatAmount, total: orderPayload.total, items: orderItems,
           }),
         });
         const emailResult = await emailResp.json() as { sent?: boolean; customerSent?: boolean; error?: string };
