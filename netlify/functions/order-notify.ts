@@ -17,11 +17,11 @@ const makeReceiptPdf = (data: {
     .replace(/€/g, "EUR").replace(/ß/g, "ss").replace(/ä/g, "ae")
     .replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae")
     .replace(/Ö/g, "Oe").replace(/Ü/g, "Ue")
-    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .replace(/[^\\x20-\\x7E]/g, "?");
-  const pdfEscape = (value: string) => value.replace(/\\\\/g, "\\\\\\\\").replace(/\\(/g, "\\\\(").replace(/\\)/g, "\\\\)");
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, "?");
+  const pdfEscape = (value: string) => value.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
   const wrap = (value: string, width = 88) => {
-    const words = ascii(value).split(/\\s+/);
+    const words = ascii(value).split(/\s+/);
     const lines: string[] = [];
     let line = "";
     for (const word of words) {
@@ -33,18 +33,14 @@ const makeReceiptPdf = (data: {
   };
   const money = (value: number) => value.toFixed(2) + " EUR";
   const lines: string[] = [
-    "otofuem.com",
-    "ZAHLUNGSBELEG",
-    "",
+    "otofuem.com", "ZAHLUNGSBELEG", "",
     "Rechnungsnummer: " + data.invoiceNumber,
     "Bestellnummer: " + data.orderId,
     "Zahlungsart: " + data.paymentMethod,
-    "Zahlungsreferenz: " + data.paymentRef,
-    "",
+    "Zahlungsreferenz: " + data.paymentRef, "",
     "Kunde: " + data.customerName,
     "E-Mail: " + data.customerEmail,
-    "Lieferadresse: " + data.address,
-    "",
+    "Lieferadresse: " + data.address, "",
     "ARTIKEL",
     "---------------------------------------------------------------",
   ];
@@ -57,8 +53,7 @@ const makeReceiptPdf = (data: {
     "Zwischensumme: " + money(data.subtotal),
     "Versandkosten: " + money(data.shippingCost),
     "Enthaltene MwSt. (laut Bestelldaten): " + money(data.vatAmount),
-    "GESAMTBETRAG BEZAHLT: " + money(data.total),
-    "",
+    "GESAMTBETRAG BEZAHLT: " + money(data.total), "",
     "Vielen Dank fuer Ihren Einkauf bei otofuem.com!",
     "Dieser Beleg bestaetigt die vom Zahlungsanbieter bestaetigte Zahlung."
   );
@@ -82,7 +77,7 @@ const makeReceiptPdf = (data: {
     objects[streamId] = "<< /Length " + Buffer.byteLength(stream, "ascii") + " >>\nstream\n" + stream + "\nendstream";
   });
   objects[2] = "<< /Type /Pages /Kids [" + pageRefs.join(" ") + "] /Count " + pages.length + " >>";
-  let pdf = "%PDF-1.4\n%otofoem\n";
+  let pdf = "%PDF-1.4\n%otofuem\n";
   const offsets = [0];
   for (let id = 1; id < objects.length; id++) {
     offsets[id] = Buffer.byteLength(pdf, "ascii");
