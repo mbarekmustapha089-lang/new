@@ -100,6 +100,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 const chosenScentId = selectedScents[motif.productId] || motif.scentDefault;
                 const chosenScentName = getScentLabel(chosenScentId);
                 const isAdded = recentlyAdded === motif.productId;
+                const isSoldOut = motif.id !== 'deutschland';
 
                 return (
                   <article
@@ -124,7 +125,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2 text-xs text-[#786B5D] mb-1.5">
-                        <span>{t.catalog.cardBadge}</span>
+                        <span>{isSoldOut ? 'Ausverkauft' : t.catalog.cardBadge}</span>
                       </div>
 
                       <div className="flex items-baseline justify-between gap-3">
@@ -170,7 +171,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     <div className="mt-5 pt-4 border-t border-[#EFE7D8] flex items-center gap-2">
                       <button
                         type="button"
+                        disabled={isSoldOut}
                         onClick={() => {
+                          if (isSoldOut) return;
                           onAddToCart({
                             productId: motif.productId,
                             category: 'hanging_card',
@@ -183,7 +186,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           });
                           triggerAddedFeedback(motif.productId);
                         }}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl bg-[#64765F] text-[#FDFBF7] hover:bg-[#566752] transition-colors whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl bg-[#64765F] text-[#FDFBF7] hover:bg-[#566752] transition-colors whitespace-nowrap disabled:bg-[#D8D0C4] disabled:text-[#786B5D] disabled:cursor-not-allowed disabled:hover:bg-[#D8D0C4]"
                       >
                         {isAdded ? (
                           <>
@@ -193,20 +196,22 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                         ) : (
                           <>
                             <Plus className="w-4 h-4" />
-                            <span>{t.catalog.addToCart}</span>
+                            <span>{isSoldOut ? 'Ausverkauft' : t.catalog.addToCart}</span>
                           </>
                         )}
                       </button>
 
                       <button
                         type="button"
+                        disabled={isSoldOut}
                         onClick={() => {
+                          if (isSoldOut) return;
                           onSelectMotifForStudio(motif.id);
                           document
                             .getElementById('konfigurator')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="px-3.5 py-2.5 text-xs font-medium rounded-xl bg-[#EDE5D6] text-[#4D4237] hover:bg-[#E2D7C3] transition-colors whitespace-nowrap shrink-0"
+                        className="px-3.5 py-2.5 text-xs font-medium rounded-xl bg-[#EDE5D6] text-[#4D4237] hover:bg-[#E2D7C3] transition-colors whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         Studio
                       </button>
