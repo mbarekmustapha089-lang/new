@@ -183,7 +183,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     setPaypalLoadingConfig(true);
     setStripeLoadingConfig(true);
 
-    fetch('/api/paypal/config')
+    fetch('/.netlify/functions/paypal-config')
       .then((res) => res.json())
       .then((data: PayPalConfigResponse) => {
         if (!cancelled) {
@@ -500,7 +500,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         setErrorMsg(null);
         const idToken = snap.user ? await snap.user.getIdToken() : '';
-        const resp = await fetch('/api/paypal/orders', {
+        const resp = await fetch('/.netlify/functions/paypal-create-order', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -549,7 +549,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         try {
           const idToken = snap.user ? await snap.user.getIdToken() : '';
           const captureResp = await fetch(
-            `/api/paypal/orders/${encodeURIComponent(data.orderID)}/capture`,
+            `/.netlify/functions/paypal-capture-order?orderId=${encodeURIComponent(data.orderID)}`,
             {
               method: 'POST',
               headers: {
