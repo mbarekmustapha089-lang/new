@@ -240,7 +240,7 @@ function getStripeConfig() {
   const secretKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 
   const hasPublishableKey = /^pk_(live|test)_/.test(publishableKey);
-  const hasSecretKey = /^sk_(live|test)_/.test(secretKey);
+  const hasSecretKey = /^(sk|rk)_(live|test)_/.test(secretKey);
   const configured = hasPublishableKey && hasSecretKey;
   const mode = publishableKey.startsWith('pk_live_') && secretKey.startsWith('sk_live_')
     ? 'live'
