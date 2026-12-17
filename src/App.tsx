@@ -232,6 +232,28 @@ export default function App() {
         ? { ...incoming, quantity: Math.max(10, incoming.quantity) }
         : incoming;
 
+    // Notify the shop owner when a visitor adds an item. This runs in the background
+    // and never blocks the customer's cart if email delivery is unavailable.
+    try {
+      void fetch('/.netlify/functions/cart-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          language: lang,
+          item: {
+            title: normalizedIncoming.title,
+            productId: normalizedIncoming.productId,
+            category: normalizedIncoming.category,
+            scent: normalizedIncoming.scent,
+            quantity: normalizedIncoming.quantity,
+            unitPrice: normalizedIncoming.unitPrice,
+          },
+        }),
+      }).catch((error) => console.warn('[Cart notification]', error));
+    } catch (error) {
+      console.warn('[Cart notification]', error);
+    }
+
     setCart((prev) => {
       const existingIdx = prev.findIndex(
         (item) =>
