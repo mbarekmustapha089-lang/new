@@ -1006,25 +1006,77 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
               </div>
 
-                {/* Payment Method - PayPal only */}
-                <div>
-                  <div className="bg-[#FDFBF7] border border-[#DFD5C5] rounded-xl p-4 space-y-3">
-                    <p className="text-sm font-semibold text-[#4D4237]">PayPal</p>
-                    {paypalLoadingConfig ? (
-                      <p className="text-xs text-[#786B5D]">PayPal-Verbindung wird geladen...</p>
-                    ) : paypalConfig?.configured ? (
-                      <>
-                        <p className="text-xs text-[#786B5D]">
-                          Sichere Direktzahlung über dein PayPal-Konto.
-                        </p>
-                        <div ref={paypalButtonsContainerRef} className="min-h-[48px]" />
-                      </>
-                    ) : (
-                      <div className="rounded-xl bg-[#F6F1E7] border border-[#DFD5C5] p-3.5 text-xs text-[#786B5D]">
-                        PayPal ist derzeit nicht verfügbar. Bitte kontaktiere uns oder versuche es später erneut.
-                      </div>
-                    )}
+                {/* Payment method selection */}
+                <div className="space-y-3">
+                  <h3 className="text-sm font-semibold text-[#4D4237]">Zahlungsart</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('Kreditkarte')}
+                      className={`rounded-xl border p-4 text-left transition-colors ${paymentMethod === 'Kreditkarte' ? 'border-[#64765F] bg-[#F2ECE0] ring-2 ring-[#8FA289]' : 'border-[#DFD5C5] bg-[#FDFBF7]'}`}
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-[#4D4237]">Kreditkarte</span>
+                        <span className="flex gap-1.5 text-[11px] font-bold italic text-[#344B75]"><span>VISA</span><span className="text-[#C44B4B]">mastercard</span></span>
+                      </span>
+                      <span className="block text-xs text-[#786B5D] mt-1">Sicher bezahlen mit Visa oder Mastercard.</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('PayPal')}
+                      className={`rounded-xl border p-4 text-left transition-colors ${paymentMethod === 'PayPal' ? 'border-[#64765F] bg-[#F2ECE0] ring-2 ring-[#8FA289]' : 'border-[#DFD5C5] bg-[#FDFBF7]'}`}
+                    >
+                      <span className="text-sm font-semibold text-[#4D4237]">PayPal</span>
+                      <span className="block text-xs text-[#786B5D] mt-1">Bezahlen mit deinem PayPal-Konto.</span>
+                    </button>
                   </div>
+
+                  {paymentMethod === 'Kreditkarte' ? (
+                    <div className="bg-[#FDFBF7] border border-[#DFD5C5] rounded-xl p-4 space-y-3">
+                      {stripeLoadingConfig ? (
+                        <p className="text-xs text-[#786B5D]">Kreditkartenzahlung wird geladen...</p>
+                      ) : stripeConfig?.configured ? (
+                        <>
+                          <label className="block text-xs text-[#786B5D]">
+                            Karteninhaber
+                            <input
+                              type="text"
+                              required
+                              value={cardHolder}
+                              onChange={(e) => setCardHolder(e.target.value)}
+                              placeholder="Name auf der Karte"
+                              className="mt-1 w-full px-3.5 py-2.5 text-sm bg-[#F6F1E7] border border-[#DFD5C5] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8FA289]"
+                            />
+                          </label>
+                          <div>
+                            <label className="block text-xs text-[#786B5D] mb-1">Kartendaten</label>
+                            <div ref={stripeCardContainerRef} className="min-h-[42px] px-3.5 py-3 bg-[#F6F1E7] border border-[#DFD5C5] rounded-xl" />
+                            <p className="text-[11px] text-[#786B5D] mt-2">Visa und Mastercard · verschlüsselte Zahlungsabwicklung über Stripe.</p>
+                            {stripeCardError && <p className="text-xs text-[#A34842] mt-2">{stripeCardError}</p>}
+                          </div>
+                        </>
+                      ) : (
+                        <div className="rounded-xl bg-[#F6F1E7] border border-[#DFD5C5] p-3.5 text-xs text-[#786B5D]">
+                          Kreditkartenzahlung ist noch nicht aktiviert. Der Shop benötigt einen gültigen Stripe-Schlüssel in den Netlify-Umgebungsvariablen.
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="bg-[#FDFBF7] border border-[#DFD5C5] rounded-xl p-4 space-y-3">
+                      {paypalLoadingConfig ? (
+                        <p className="text-xs text-[#786B5D]">PayPal-Verbindung wird geladen...</p>
+                      ) : paypalConfig?.configured ? (
+                        <>
+                          <p className="text-xs text-[#786B5D]">Sichere Direktzahlung über dein PayPal-Konto.</p>
+                          <div ref={paypalButtonsContainerRef} className="min-h-[48px]" />
+                        </>
+                      ) : (
+                        <div className="rounded-xl bg-[#F6F1E7] border border-[#DFD5C5] p-3.5 text-xs text-[#786B5D]">
+                          PayPal ist derzeit nicht verfügbar.
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
               {errorMsg && (
