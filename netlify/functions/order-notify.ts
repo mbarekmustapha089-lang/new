@@ -43,7 +43,7 @@ export const handler = async (event: NetlifyEvent) => {
     // Only send confirmations after the payment provider confirms the payment.
     if (paymentMethod === "Kreditkarte") {
       const secret = (process.env.STRIPE_SECRET_KEY || "").trim();
-      if (!secret.startsWith("sk_")) return json(503, { error: "Stripe ist serverseitig nicht korrekt eingerichtet." });
+      if (!/^(sk|rk)_(live|test)_/.test(secret)) return json(503, { error: "Stripe ist serverseitig nicht korrekt eingerichtet." });
       const response = await fetch("https://api.stripe.com/v1/payment_intents/" + encodeURIComponent(paymentRef), {
         headers: { Authorization: "Bearer " + secret },
       });
