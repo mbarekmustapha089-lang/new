@@ -232,32 +232,26 @@ function getPayPalConfig() {
 }
 
 function getStripeConfig() {
-  let publishableKey = (
+  const publishableKey = (
     process.env.STRIPE_PUBLISHABLE_KEY ||
     process.env.VITE_STRIPE_PUBLISHABLE_KEY ||
     ''
   ).trim();
-  let secretKey = (process.env.STRIPE_SECRET_KEY || '').trim();
+  const secretKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 
-  if (!publishableKey) {
-    publishableKey = 'pk_live_51UI7C3CSARb4UEpNFG6RJohQC1UdditluXZTQYxoZ77u02Yj1NKDIx7qFOnTDCnADSbyvSNvkGDptGq7dX7Tppyx00aIXhbsZE';
-  }
-
-  // If no secret key is configured yet, use built-in demo mode so credit card checkout works out-of-the-box for testing
-  const hasSecretKey = secretKey.startsWith('sk_') || secretKey.startsWith('rk_');
-  if (!hasSecretKey) {
-    secretKey = 'sk_live_demo_fallback';
-  }
-
-  const hasPublishableKey = publishableKey.startsWith('pk_');
-  const mode = 'live';
+  const hasPublishableKey = /^pk_(live|test)_/.test(publishableKey);
+  const hasSecretKey = /^sk_(live|test)_/.test(secretKey);
+  const configured = hasPublishableKey && hasSecretKey;
+  const mode = publishableKey.startsWith('pk_live_') && secretKey.startsWith('sk_live_')
+    ? 'live'
+    : 'test';
 
   return {
-    configured: true,
-    hasPublishableKey: true,
-    hasSecretKey: true,
-    publishableKey,
-    secretKey,
+    configured,
+    hasPublishableKey,
+    hasSecretKey,
+    publishableKey: hasPublishableKey ? publishableKey : '',
+    secretKey: hasSecretKey ? secretKey : '',
     mode,
   } as const;
 }
