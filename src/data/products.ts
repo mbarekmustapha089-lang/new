@@ -326,7 +326,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     secondaryHex: '#1763A8',
     motifSubtitle: makeUniformNames('Trikot-Edition · Kroatisches Wappen & Dubrovnik'),
     unitPrice: CARD_UNIT_PRICE,
-    imageUrl: '/kroatien.png',
+    imageUrl: '/assets/aistudio/kroatien.png',
   },
   {
     id: 'serbien',
@@ -337,7 +337,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     secondaryHex: '#245A9A',
     motifSubtitle: makeUniformNames('Trikot-Edition · Serbisches Wappen & Belgrad'),
     unitPrice: CARD_UNIT_PRICE,
-    imageUrl: '/serbien.png',
+    imageUrl: '/assets/aistudio/serbien.png',
   },
   {
     id: 'bulgarien',
