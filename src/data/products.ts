@@ -189,7 +189,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     id: 'albanien',
     productId: 'card-albanien',
     countryNames: {
-      de: 'Albanien Motiv',
+      de: 'Albanien',
       en: 'Albania Motif',
       tr: 'Arnavutluk Motifi',
       sq: 'Motivi Shqipëria',
@@ -255,7 +255,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     id: 'griechenland',
     productId: 'card-griechenland',
     countryNames: {
-      de: 'Griechenland Motiv',
+      de: 'Griechenland',
       en: 'Greece Motif',
       tr: 'Yunanistan Motifi',
       sq: 'Motivi Greqia',
@@ -343,7 +343,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     id: 'bulgarien',
     productId: 'card-bulgarien',
     countryNames: {
-      de: 'Bulgarien Motiv',
+      de: 'Bulgarien',
       en: 'Bulgaria Motif',
       tr: 'Bulgaristan Motifi',
       sq: 'Motivi Bullgaria',
