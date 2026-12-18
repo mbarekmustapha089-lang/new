@@ -318,6 +318,28 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     imageUrl: '/assets/aistudio/bosnien_aa731f14.png',
   },
   {
+    id: 'kroatien',
+    productId: 'card-kroatien',
+    countryNames: makeUniformNames('Kroatien Motiv'),
+    scentDefault: 'boss',
+    accentHex: '#D83B35',
+    secondaryHex: '#1763A8',
+    motifSubtitle: makeUniformNames('Trikot-Edition · Kroatisches Wappen & Dubrovnik'),
+    unitPrice: CARD_UNIT_PRICE,
+    imageUrl: '/assets/aistudio/kroatien.webp',
+  },
+  {
+    id: 'serbien',
+    productId: 'card-serbien',
+    countryNames: makeUniformNames('Serbien Motiv'),
+    scentDefault: 'boss',
+    accentHex: '#C73535',
+    secondaryHex: '#245A9A',
+    motifSubtitle: makeUniformNames('Trikot-Edition · Serbisches Wappen & Belgrad'),
+    unitPrice: CARD_UNIT_PRICE,
+    imageUrl: '/assets/aistudio/serbien.webp',
+  },
+  {
     id: 'bulgarien',
     productId: 'card-bulgarien',
     countryNames: {
