@@ -100,7 +100,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 const chosenScentId = selectedScents[motif.productId] || motif.scentDefault;
                 const chosenScentName = getScentLabel(chosenScentId);
                 const isAdded = recentlyAdded === motif.productId;
-                const isSoldOut = !['deutschland'].includes(motif.id);
+                const isSoldOut = ['kroatien', 'serbien'].includes(motif.id);
 
                 return (
                   <article
