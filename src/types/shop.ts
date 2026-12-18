@@ -8,6 +8,8 @@ export type CountryMotifId =
   | 'griechenland'
   | 'bosnien'
   | 'bulgarien'
+  | 'kroatien'
+  | 'serbien'
   | 'custom';
 
 export type HangerShapeId = 'viereck' | 'auto' | 'haus' | 'herz' | 'trikot';
