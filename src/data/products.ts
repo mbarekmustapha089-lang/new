@@ -189,7 +189,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     id: 'albanien',
     productId: 'card-albanien',
     countryNames: {
-      de: 'Albanien',
+      de: 'Albanien Motiv',
       en: 'Albania Motif',
       tr: 'Arnavutluk Motifi',
       sq: 'Motivi Shqipëria',
@@ -255,7 +255,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     id: 'griechenland',
     productId: 'card-griechenland',
     countryNames: {
-      de: 'Griechenland',
+      de: 'Griechenland Motiv',
       en: 'Greece Motif',
       tr: 'Yunanistan Motifi',
       sq: 'Motivi Greqia',
@@ -326,7 +326,7 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     secondaryHex: '#1763A8',
     motifSubtitle: makeUniformNames('Trikot-Edition · Kroatisches Wappen & Dubrovnik'),
     unitPrice: CARD_UNIT_PRICE,
-    imageUrl: '/assets/aistudio/kroatien.png',
+    imageUrl: '/kroatien.png',
   },
   {
     id: 'serbien',
@@ -337,13 +337,13 @@ export const COUNTRY_MOTIFS: CountryMotif[] = [
     secondaryHex: '#245A9A',
     motifSubtitle: makeUniformNames('Trikot-Edition · Serbisches Wappen & Belgrad'),
     unitPrice: CARD_UNIT_PRICE,
-    imageUrl: '/assets/aistudio/serbien.png',
+    imageUrl: '/serbien.png',
   },
   {
     id: 'bulgarien',
     productId: 'card-bulgarien',
     countryNames: {
-      de: 'Bulgarien',
+      de: 'Bulgarien Motiv',
       en: 'Bulgaria Motif',
       tr: 'Bulgaristan Motifi',
       sq: 'Motivi Bullgaria',
