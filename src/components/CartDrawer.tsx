@@ -145,16 +145,28 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <div className="inline-flex items-center border border-[#DFD5C5] rounded-lg bg-[#F6F1E7]">
                       <button
                         type="button"
-                        disabled={item.quantity <= 10}
+                        disabled={item.quantity <= (item.category === 'hanging_card' && item.motifId === 'custom' ? 1000 : 1)}
                         onClick={() => onUpdateQty(item.cartItemId, -1)}
                         className="p-1.5 text-[#4D4237] hover:bg-[#EDE5D6] rounded-l-lg disabled:opacity-40 disabled:cursor-not-allowed"
                         aria-label="Menge verringern"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="px-2.5 text-xs font-medium tabular-nums">
-                        {item.quantity}
-                      </span>
+                      <input
+                        type="number"
+                        min={item.category === 'hanging_card' && item.motifId === 'custom' ? 1000 : 1}
+                        value={item.quantity}
+                        onChange={(event) => {
+                          const value = Number.parseInt(event.target.value, 10);
+                          if (Number.isFinite(value)) {
+                            const minimum = item.category === 'hanging_card' && item.motifId === 'custom' ? 1000 : 1;
+                            const next = Math.max(minimum, value);
+                            onUpdateQty(item.cartItemId, next - item.quantity);
+                          }
+                        }}
+                        className="w-16 px-1 text-center text-xs font-medium tabular-nums bg-transparent text-[#4D4237] focus:outline-none"
+                        aria-label="Menge eingeben"
+                      />
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.cartItemId, 1)}
