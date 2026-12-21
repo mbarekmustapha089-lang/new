@@ -12,7 +12,7 @@ export type CountryMotifId =
   | 'serbien'
   | 'custom';
 
-export type HangerShapeId = 'viereck' | 'auto' | 'haus' | 'herz' | 'trikot';
+export type HangerShapeId = 'viereck' | 'auto' | 'haus' | 'herz' | 'trikot' | 'rund' | 'dreieck';
 
 export type OrderStatus =
   | 'confirmed'
