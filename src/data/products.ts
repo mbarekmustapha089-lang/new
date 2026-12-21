@@ -38,6 +38,9 @@ export const SCENT_OPTIONS: { id: string; names: Record<LanguageCode, string> }[
   { id: 'rain-forest', names: makeUniformNames('Rain Forest') },
   { id: 'areon-vanille', names: makeUniformNames('Areon Vanille') },
   { id: 'burberry-weekend', names: makeUniformNames('Burberry Weekend') },
+  { id: 'invictus', names: makeUniformNames('Invictus') },
+  { id: 'woody', names: makeUniformNames('Woody') },
+  { id: 'issey-miyake', names: makeUniformNames('Issey Miyake') },
 ];
 
 export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, string> }[] = [
