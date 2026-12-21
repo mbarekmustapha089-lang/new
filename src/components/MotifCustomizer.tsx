@@ -239,19 +239,6 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                     <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
-
-                <div className="hidden sm:flex items-center gap-1.5">
-                  {[1000, 2000, 5000].map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setQuantity(preset)}
-                      className="px-2.5 py-1.5 text-xs rounded-lg bg-[#EDE5D6] text-[#4D4237] hover:bg-[#E2D6C3] tabular-nums"
-                    >
-                      {preset}x
-                    </button>
-                  ))}
-                </div>
               </div>
 
               <button
