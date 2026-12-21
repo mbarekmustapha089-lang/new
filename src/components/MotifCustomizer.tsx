@@ -32,6 +32,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
   const [selectedShape, setSelectedShape] = useState<HangerShapeId>('viereck');
   const [selectedScentId, setSelectedScentId] = useState<string>(SCENT_OPTIONS[0].id);
   const [customImageUrl, setCustomImageUrl] = useState<string>('');
+  const [customImageScale, setCustomImageScale] = useState<number>(1);
   const [quantity, setQuantity] = useState<number>(1000);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -49,6 +50,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         setCustomImageUrl(reader.result);
+        setCustomImageScale(1);
         onSelectMotifId('custom');
         setQuantity((q) => Math.max(1000, q));
       }
@@ -58,6 +60,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
 
   const handleRemoveGraphic = () => {
     setCustomImageUrl('');
+    setCustomImageScale(1);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -75,6 +78,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
       shapeId: selectedShape,
       scent: selectedScent.names[lang],
       customImagePreview: customImageUrl || undefined,
+      customImageScale,
       unitPrice: 499 / 1000,
       quantity: finalQty,
     });
@@ -107,6 +111,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                 motifId="custom"
                 shape={selectedShape}
                 customImageUrl={customImageUrl}
+                customImageScale={customImageScale}
               />
             </div>
           </div>
@@ -160,7 +165,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept="image/png,image/jpeg,image/webp"
+                    accept="image/png,image/jpeg"
                     onChange={handleImageUpload}
                     className="sr-only"
                   />
@@ -175,6 +180,16 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                   <span>{t.customizer.removeGraphic}</span>
                 </button>
               </div>
+              {customImageUrl && (
+                <div className="mt-4 rounded-xl border border-[#E2D8C7] bg-[#F6F1E7] p-3">
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <label htmlFor="logo-scale" className="text-xs font-medium text-[#4D4237]">Logo verkleinern / vergrößern</label>
+                    <span className="text-xs text-[#786B5D]">{Math.round(customImageScale * 100)}%</span>
+                  </div>
+                  <input id="logo-scale" type="range" min="0.5" max="2" step="0.05" value={customImageScale} onChange={(e) => setCustomImageScale(Number(e.target.value))} className="w-full accent-[#64765F]" />
+                  <div className="flex justify-between text-[10px] text-[#786B5D]"><span>Kleiner</span><span>Größer</span></div>
+                </div>
+              )}
             </div>
 
             {/* Scent Blend */}
