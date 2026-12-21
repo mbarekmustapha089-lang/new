@@ -266,7 +266,7 @@ export default function App() {
       if (existingIdx !== -1) {
         return prev.map((item, idx) =>
           idx === existingIdx
-            ? { ...item, quantity: Math.min(500, item.quantity + normalizedIncoming.quantity) }
+            ? { ...item, quantity: item.quantity + normalizedIncoming.quantity }
             : item
         );
       }
@@ -288,7 +288,7 @@ export default function App() {
           if (item.cartItemId !== cartItemId) return item;
           const nextQty = item.quantity + delta;
           if (item.motifId === 'custom') {
-            return { ...item, quantity: Math.min(500, Math.max(10, nextQty)) };
+            return { ...item, quantity: Math.max(10, nextQty) };
           }
           return { ...item, quantity: Math.min(500, Math.max(10, nextQty)) };
         })
