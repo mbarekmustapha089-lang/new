@@ -312,12 +312,17 @@ export default function App() {
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur-sm border-b border-[#E4DAC9]">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element brand wordmark */}
+          {/* Brand wordmark with product image */}
           <a
             href="#top"
-            className="font-display text-2xl font-semibold tracking-tight text-[#4D4237] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-[#4D4237] whitespace-nowrap shrink-0"
           >
-            Auto-Duftanhänger
+            <span>Auto-Duftanhänger</span>
+            <img
+              src="/images/Luxuriöser%20Auto-Duftanhänger%20mit%20Sportwagen.png"
+              alt="Luxuriöser Auto-Duftanhänger mit Sportwagen"
+              className="w-[10cm] h-[5cm] max-w-[40vw] object-contain"
+            />
           </a>
 
           {/* Zone 2: 4 concise single-line nav links */}
@@ -386,16 +391,9 @@ export default function App() {
             {/* 2-column Hero Split */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <div className="flex flex-wrap items-center gap-4">
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold text-[#4D4237] leading-[1.08] tracking-tight text-balance">
-                    {t.hero.title}
-                  </h1>
-                  <img
-                    src="/images/Luxuriöser%20Auto-Duftanhänger%20mit%20Sportwagen.png"
-                    alt="Luxuriöser Auto-Duftanhänger mit Sportwagen"
-                    className="w-[min(10cm,40vw)] h-[5cm] max-w-full object-contain shrink-0"
-                  />
-                </div>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold text-[#4D4237] leading-[1.08] tracking-tight text-balance">
+                  {t.hero.title}
+                </h1>
                 <p className="mt-5 text-base text-[#786B5D] leading-relaxed max-w-xl">
                   {t.hero.subtitle}
                 </p>
