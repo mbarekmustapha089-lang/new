@@ -459,22 +459,6 @@ export default function App() {
           hasPurchased={false}
         />
 
-        {/* Atelier information section without the two bottom images */}
-        <section className="py-14 border-t border-[#E4DAC9] bg-[#F1EAE0]">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="bg-[#FDFBF7] border border-[#E2D8C7] rounded-2xl p-8">
-              <p className="text-xs text-[#786B5D] mb-2">Manufaktur · Auto-Duftanhänger</p>
-              <h2 className="font-display text-3xl font-semibold text-[#4D4237] leading-tight">
-                Reine Essenzen & feiner Baumwollkarton
-              </h2>
-              <p className="mt-3 text-sm text-[#786B5D] leading-relaxed">
-                Jeder Motiv-Anhänger wird beidseitig im ruhigen Atelier-Ton bedruckt und mit
-                hautfreundlichen Duftölen getränkt. Unsere Glasflakons nutzen natürliches
-                Buchen- und Eschenholz für eine gleichmäßige Abgabe ohne scharfe Noten.
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Light-Beige Minimalist Footer */}
