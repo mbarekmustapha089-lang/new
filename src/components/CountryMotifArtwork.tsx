@@ -21,6 +21,25 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
   const clipUid = useId().replace(/:/g, '');
 
   const renderCustomShapePreview = () => {
+    if (shape === 'rund' || shape === 'dreieck') {
+      const clipId = `${clipUid}_${shape}`;
+      const isRound = shape === 'rund';
+      const outline = isRound ? <circle cx="100" cy="100" r="78" /> : <path d="M100 18 L184 174 H16 Z" />;
+      return (
+        <div className="relative flex flex-col items-center">
+          <div className="w-px h-6 bg-[#C4B49D]" />
+          <svg viewBox="0 0 200 200" className={`${compact ? 'w-32 h-32' : 'w-48 h-48'} drop-shadow-sm`} role="img" aria-label={isRound ? 'Runder Duftanhänger' : 'Dreieckiger Duftanhänger'}>
+            <defs><clipPath id={clipId}>{outline}</clipPath></defs>
+            {React.cloneElement(outline, { fill: '#FAF6EE', stroke: '#DDD2C0', strokeWidth: 2.5, strokeLinejoin: 'round' })}
+            <circle cx="100" cy={isRound ? "18" : "34"} r="4.5" fill="#EDE5D6" stroke="#B8A58B" strokeWidth="1.5" />
+            {customImageUrl ? <image href={customImageUrl} x="22" y="22" width="156" height="156" preserveAspectRatio="xMidYMid meet" clipPath={`url(#${clipId})`} /> : (
+              <g clipPath={`url(#${clipId})`}><rect x="30" y="45" width="140" height="110" rx="8" fill="#F5EFE4" stroke="#C7B8A2" strokeDasharray="4 3" strokeWidth="1.5" /><text x="100" y="105" textAnchor="middle" fill="#786B5D" fontSize="12" fontFamily="sans-serif">Logo</text></g>
+            )}
+          </svg>
+        </div>
+      );
+    }
+
     if (shape === 'auto') {
       const clipId = `${clipUid}_auto`;
       return (
