@@ -30,12 +30,12 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
   const [selectedShape, setSelectedShape] = useState<HangerShapeId>('viereck');
   const [selectedScentId, setSelectedScentId] = useState<string>(SCENT_OPTIONS[0].id);
   const [customImageUrl, setCustomImageUrl] = useState<string>('');
-  const [quantity, setQuantity] = useState<number>(10);
+  const [quantity, setQuantity] = useState<number>(1000);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const minQuantity = 10;
-  const effectiveQuantity = Math.max(minQuantity, Math.min(500, quantity));
+  const minQuantity = 1000;
+  const effectiveQuantity = Math.max(minQuantity, quantity);
 
   const selectedScent = SCENT_OPTIONS.find((s) => s.id === selectedScentId) ?? SCENT_OPTIONS[0];
   const selectedShapeObj = SHAPE_OPTIONS.find((s) => s.id === selectedShape) ?? SHAPE_OPTIONS[0];
@@ -48,7 +48,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
       if (typeof reader.result === 'string') {
         setCustomImageUrl(reader.result);
         onSelectMotifId('custom');
-        setQuantity((q) => Math.max(10, q));
+        setQuantity((q) => Math.max(1000, q));
       }
     };
     reader.readAsDataURL(file);
@@ -62,7 +62,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
   };
 
   const handleAddCustom = () => {
-    const finalQty = Math.max(minQuantity, Math.min(500, quantity));
+    const finalQty = Math.max(minQuantity, quantity);
     setQuantity(finalQty);
 
     onAddToCart({
@@ -73,7 +73,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
       shapeId: selectedShape,
       scent: selectedScent.names[lang],
       customImagePreview: customImageUrl || undefined,
-      unitPrice: CARD_UNIT_PRICE,
+      unitPrice: 499 / 1000,
       quantity: finalQty,
     });
 
@@ -140,7 +140,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                 })}
               </div>
               <p className="mt-2.5 text-xs font-medium text-[#64765F]">
-                {t.customizer.customMinOrderHint}
+                Mindestbestellung: 1.000 Stück · Gesamtpreis ab 499,00 €
               </p>
             </div>
 
@@ -217,22 +217,22 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                   <input
                     type="number"
                     min={minQuantity}
-                    max={500}
+                    max={100000}
                     value={quantity}
                     onChange={(e) => {
                       const val = parseInt(e.target.value, 10);
                       if (!Number.isNaN(val)) {
-                        setQuantity(Math.min(500, Math.max(0, val)));
+                        setQuantity(Math.max(0, val));
                       }
                     }}
                     onBlur={() =>
-                      setQuantity((q) => Math.max(minQuantity, Math.min(500, q || minQuantity)))
+                      setQuantity((q) => Math.max(minQuantity, q || minQuantity))
                     }
                     className="w-14 text-center text-sm font-medium bg-transparent text-[#4D4237] tabular-nums focus:outline-none"
                   />
                   <button
                     type="button"
-                    onClick={() => setQuantity((q) => Math.min(500, Math.max(minQuantity, q + 1)))}
+                    onClick={() => setQuantity((q) => Math.max(minQuantity, q + 1))}
                     aria-label="Menge erhöhen"
                     className="p-2.5 text-[#4D4237] hover:bg-[#EDE5D6] rounded-r-xl"
                   >
@@ -241,7 +241,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                 </div>
 
                 <div className="hidden sm:flex items-center gap-1.5">
-                  {[10, 50, 100].map((preset) => (
+                  {[1000, 2000, 5000].map((preset) => (
                     <button
                       key={preset}
                       type="button"
