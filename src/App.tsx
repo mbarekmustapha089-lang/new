@@ -10,7 +10,7 @@ import {
   query,
   where,
 } from 'firebase/firestore';
-import { Globe, ShoppingBag } from 'lucide-react';
+import { Globe, ShoppingBag, Menu, X, Home, Car, Flag, Droplets, Palette, Star, Phone } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogSection } from './components/CatalogSection';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -74,6 +74,7 @@ export default function App() {
   });
 
     const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [invoiceOrder, setInvoiceOrder] = useState<OrderRecord | null>(null);
@@ -303,7 +304,28 @@ export default function App() {
   const cartSubtotal = cart.reduce((acc, item) => acc + item.unitPrice * item.quantity, 0);
 
   return (
-    <div id="top" className="min-h-screen bg-[#F6F1E7] text-[#4D4237] flex flex-col">
+    <div id="top" className="min-h-screen bg-[#F6F1E7] text-[#4D4237] flex flex-col lg:pl-56">
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#FAF6EE] border-r border-[#E4DAC9] shadow-xl lg:shadow-none transition-transform duration-200 ${isMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+        <div className="h-full flex flex-col p-5">
+          <div className="flex items-center justify-between pb-6 border-b border-[#E4DAC9]">
+            <a href="#top" onClick={() => setIsMenuOpen(false)} className="font-display text-xl font-semibold text-[#4D4237]">Auto-Duftanhänger</a>
+            <button type="button" onClick={() => setIsMenuOpen(false)} className="lg:hidden p-2 rounded-lg hover:bg-[#EDE5D6]" aria-label="Menü schließen"><X className="w-5 h-5" /></button>
+          </div>
+          <nav className="flex-1 py-6 space-y-2 text-sm font-medium">
+            {[
+              { label: 'Startseite', href: '#top', Icon: Home },
+              { label: 'Auto-Duftanhänger', href: '#kollektion', Icon: Car },
+              { label: 'Länder-Motive', href: '#laender-motive', Icon: Flag },
+              { label: 'Flaschendüfte', href: '#flaschenduefte', Icon: Droplets },
+              { label: 'Eigenes Motiv gestalten', href: '#konfigurator', Icon: Palette },
+              { label: 'Kundenbewertungen', href: '#bewertungen', Icon: Star },
+            ].map(({ label, href, Icon }) => <a key={href} href={href} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-3 rounded-xl text-[#786B5D] hover:bg-[#EDE5D6] hover:text-[#4D4237] transition-colors"><Icon className="w-4 h-4 shrink-0" /><span>{label}</span></a>)}
+            <a href="https://wa.me/4917657940581" target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-3 rounded-xl text-[#786B5D] hover:bg-[#EDE5D6] hover:text-[#4D4237] transition-colors"><Phone className="w-4 h-4 shrink-0" /><span>Kontakt</span></a>
+          </nav>
+          <p className="text-[11px] text-[#A39686] pt-4 border-t border-[#E4DAC9]">otofuem.com</p>
+        </div>
+      </aside>
+      <button type="button" onClick={() => setIsMenuOpen(true)} className="fixed top-3 left-3 z-40 lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#64765F] text-white shadow-md" aria-label="Menü öffnen"><Menu className="w-5 h-5" /><span className="text-sm font-medium">Menü</span></button>
       {/* Slim Dismissible Promo Strip (<= 40px, light beige, no dark accent) */}
       <div className="bg-[#EDE5D6] border-b border-[#DFD5C5] px-4 py-2 text-xs text-[#4D4237] flex items-center justify-center">
         <p className="text-center truncate">{t.promoBanner}</p>
