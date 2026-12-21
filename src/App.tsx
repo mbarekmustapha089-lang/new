@@ -503,8 +503,8 @@ export default function App() {
               <p className="font-semibold text-[#4D4237]">Firmenadresse</p>
               <p>Happinger Str. 77, 83026 Rosenheim</p>
               <p className="font-semibold text-[#4D4237] pt-2">Bankverbindung</p>
-              <p>meine Volksbank Raiffeisenbank eG</p>
               <p>Geschäftsführer: Fatih AKMESE</p>
+              <p>meine Volksbank Raiffeisenbank eG</p>
               <p>IBAN: DE63 7116 0000 0008 8288 30</p>
               <p>BIC: GENODEF1VRR</p>
               <p className="pt-2">USt-IdNr.: DE463689359</p>
