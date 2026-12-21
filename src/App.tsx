@@ -499,7 +499,16 @@ export default function App() {
           <div className="space-y-2 text-sm">
             <p className="font-semibold text-[#4D4237]">{t.footer.shippingTitle}</p>
             <p className="text-[#786B5D]">{t.footer.shippingText}</p>
-            <p className="text-xs text-[#786B5D] pt-2">{t.footer.rights}</p>
+            <div className="pt-4 space-y-1 text-xs text-[#786B5D]">
+              <p className="font-semibold text-[#4D4237]">Firmenadresse</p>
+              <p>Happinger Str. 77, 83026 Rosenheim</p>
+              <p className="font-semibold text-[#4D4237] pt-2">Bankverbindung</p>
+              <p>Kontoinhaber: Fatih AKMESE</p>
+              <p>IBAN: DE63 7116 0000 0008 8288 30</p>
+              <p>BIC: GENODEF1VRR</p>
+              <p className="pt-2">USt-IdNr.: DE463689359</p>
+            </div>
+            <p className="text-xs text-[#786B5D] pt-4">{t.footer.rights}</p>
             <button type="button" onClick={() => setIsPrivacyOpen(true)} className="text-sm text-[#786B5D] underline underline-offset-4 hover:text-[#4D4237]">Datenschutzerklärung</button>
           </div>
         </div>
