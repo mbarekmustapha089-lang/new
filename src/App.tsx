@@ -315,8 +315,6 @@ export default function App() {
             {[
               { label: 'Startseite', href: '#top', Icon: Home },
               { label: 'Auto-Duftanhänger', href: '#kollektion', Icon: Car },
-              { label: 'Länder-Motive', href: '#laender-motive', Icon: Flag },
-              { label: 'Flaschendüfte', href: '#flaschenduefte', Icon: Droplets },
               { label: 'Individueller Motiv-Konfigurator', href: '#konfigurator', Icon: Palette },
               { label: 'Kundenbewertungen', href: '#bewertungen', Icon: Star },
             ].map(({ label, href, Icon }) => <a key={href} href={href} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 px-3 py-3 rounded-xl text-[#786B5D] hover:bg-[#EDE5D6] hover:text-[#4D4237] transition-colors"><Icon className="w-4 h-4 shrink-0" /><span>{label}</span></a>)}
