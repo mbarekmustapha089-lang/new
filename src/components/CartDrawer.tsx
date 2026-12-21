@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import {
   FREE_SHIPPING_THRESHOLD,
@@ -9,6 +9,40 @@ import { TranslationBundle } from '../i18n/translations';
 import { CartItem } from '../types/shop';
 import { CountryMotifArtwork } from './CountryMotifArtwork';
 import { ProductImage } from './ProductImage';
+
+const QuantityInput: React.FC<{
+  quantity: number;
+  minimum: number;
+  onCommit: (quantity: number) => void;
+}> = ({ quantity, minimum, onCommit }) => {
+  const [draft, setDraft] = useState(String(quantity));
+  useEffect(() => setDraft(String(quantity)), [quantity]);
+  const commit = () => {
+    const parsed = Number.parseInt(draft, 10);
+    const next = Number.isFinite(parsed) ? Math.max(minimum, parsed) : quantity;
+    setDraft(String(next));
+    if (next !== quantity) onCommit(next);
+  };
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      value={draft}
+      onFocus={(event) => event.currentTarget.select()}
+      onChange={(event) => setDraft(event.target.value.replace(/[^0-9]/g, ''))}
+      onBlur={commit}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          commit();
+          event.currentTarget.blur();
+        }
+      }}
+      className="w-16 px-1 text-center text-xs font-medium tabular-nums bg-transparent text-[#4D4237] focus:outline-none"
+      aria-label="Menge eingeben"
+    />
+  );
+};
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -152,20 +186,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <input
-                        type="number"
-                        min={item.category === 'hanging_card' && item.motifId === 'custom' ? 1000 : 1}
-                        value={item.quantity}
-                        onChange={(event) => {
-                          const value = Number.parseInt(event.target.value, 10);
-                          if (Number.isFinite(value)) {
-                            const minimum = item.category === 'hanging_card' && item.motifId === 'custom' ? 1000 : 1;
-                            const next = Math.max(minimum, value);
-                            onUpdateQty(item.cartItemId, next - item.quantity);
-                          }
-                        }}
-                        className="w-16 px-1 text-center text-xs font-medium tabular-nums bg-transparent text-[#4D4237] focus:outline-none"
-                        aria-label="Menge eingeben"
+                      <QuantityInput
+                        quantity={item.quantity}
+                        minimum={item.category === 'hanging_card' && item.motifId === 'custom' ? 1000 : 1}
+                        onCommit={(next) => onUpdateQty(item.cartItemId, next - item.quantity)}
                       />
                       <button
                         type="button"
