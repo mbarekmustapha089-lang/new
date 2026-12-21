@@ -413,7 +413,7 @@ export default function App() {
               <div className="lg:col-span-6">
                 <div className="h-full min-h-[280px] rounded-2xl overflow-hidden border border-[#DFD5C5] bg-[#EDE5D6]">
                   <ProductImage
-                    src="/src/assets/images/hero_scent_showcase_1797335138585.jpg"
+                    src="/images/country-motif-hero.webp"
                     alt="Minimalistische Auto-Duftanhänger und Glasflakons auf hellem Travertin"
                     className="w-full h-full object-cover"
                   />
