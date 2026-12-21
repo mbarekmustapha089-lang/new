@@ -94,7 +94,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
         {/* 0,70 € Country Motif Cards */}
         {showCards && (
-          <div className="mb-14">
+          <div id="laender-motive" className="mb-14">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {COUNTRY_MOTIFS.map((motif) => {
                 const chosenScentId = selectedScents[motif.productId] || motif.scentDefault;
@@ -225,7 +225,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
         {/* 9,90 € Bottle Perfumes */}
         {showBottles && (
-          <div>
+          <div id="flaschenduefte">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {BOTTLE_PRODUCTS.map((bottle) => {
                 const defaultBottleScent = SCENT_OPTIONS[0].id;
