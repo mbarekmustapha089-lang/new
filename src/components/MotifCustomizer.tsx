@@ -217,7 +217,6 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                   <input
                     type="number"
                     min={minQuantity}
-                    max={100000}
                     value={quantity}
                     onChange={(e) => {
                       const val = parseInt(e.target.value, 10);
