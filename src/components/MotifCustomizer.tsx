@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Car, Check, Heart, Home, Minus, Plus, Shirt, Square, Trash2, Upload } from 'lucide-react';
+import { Car, Check, Circle, Heart, Home, Minus, Plus, Shirt, Square, Triangle, Trash2, Upload } from 'lucide-react';
 import { CARD_UNIT_PRICE, SCENT_OPTIONS, SHAPE_OPTIONS, formatEuro } from '../data/products';
 import { TranslationBundle } from '../i18n/translations';
 import { CartItem, CountryMotifId, HangerShapeId, LanguageCode } from '../types/shop';
@@ -19,6 +19,8 @@ const SHAPE_ICONS: Record<HangerShapeId, React.ReactNode> = {
   haus: <Home className="w-3.5 h-3.5" />,
   herz: <Heart className="w-3.5 h-3.5" />,
   trikot: <Shirt className="w-3.5 h-3.5" />,
+  rund: <Circle className="w-3.5 h-3.5" />,
+  dreieck: <Triangle className="w-3.5 h-3.5" />,
 };
 
 export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
@@ -115,7 +117,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
               <p className="text-sm font-semibold text-[#4D4237] mb-3">
                 {t.customizer.chooseMotif}
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                 {SHAPE_OPTIONS.map((shape) => {
                   const isActive = selectedShape === shape.id;
                   return (
