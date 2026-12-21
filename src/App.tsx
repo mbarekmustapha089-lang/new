@@ -10,7 +10,7 @@ import {
   query,
   where,
 } from 'firebase/firestore';
-import { Globe, Mail, MessageCircle, ShoppingBag } from 'lucide-react';
+import { Globe, ShoppingBag } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogSection } from './components/CatalogSection';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -22,7 +22,6 @@ import { ProductImage } from './components/ProductImage';
 import { ReviewsSection } from './components/ReviewsSection';
 import { SupportChatWidget } from './components/SupportChatWidget';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
-import { SHOP_CONTACT } from './data/products';
 import { LANGUAGE_LABELS, TRANSLATIONS } from './i18n/translations';
 import { OperationType, auth, db, handleFirestoreError } from './lib/firebase';
 import {
@@ -496,27 +495,7 @@ export default function App() {
 
       {/* Light-Beige Minimalist Footer */}
       <footer className="bg-[#EDE5D6] border-t border-[#DFD5C5] py-12 text-[#4D4237]">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-2 text-sm">
-            <p className="font-semibold text-[#4D4237]">{t.footer.contactTitle}</p>
-            <a
-              href={SHOP_CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-[#786B5D] hover:text-[#4D4237]"
-            >
-              <MessageCircle className="w-4 h-4 text-[#64765F]" />
-              <span>WhatsApp: {SHOP_CONTACT.whatsappDisplay}</span>
-            </a>
-            <a
-              href={`mailto:${SHOP_CONTACT.email}`}
-              className="flex items-center gap-2 text-[#786B5D] hover:text-[#4D4237]"
-            >
-              <Mail className="w-4 h-4 text-[#64765F]" />
-              <span>{SHOP_CONTACT.email}</span>
-            </a>
-          </div>
-
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 gap-8">
           <div className="space-y-2 text-sm">
             <p className="font-semibold text-[#4D4237]">{t.footer.shippingTitle}</p>
             <p className="text-[#786B5D]">{t.footer.shippingText}</p>
