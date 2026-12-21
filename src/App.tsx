@@ -413,7 +413,7 @@ export default function App() {
               <div className="lg:col-span-6">
                 <div className="h-full min-h-[280px] rounded-2xl overflow-hidden border border-[#DFD5C5] bg-[#EDE5D6]">
                   <ProductImage
-                    src="/images/country-motif-hero.webp"
+                    src="/images/Nationalflaggen%20als%20Auto-Lufterfrischer.png"
                     alt="Minimalistische Auto-Duftanhänger und Glasflakons auf hellem Travertin"
                     className="w-full h-full object-cover"
                   />
