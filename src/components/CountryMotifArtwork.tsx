@@ -6,6 +6,7 @@ interface CountryMotifArtworkProps {
   shape?: HangerShapeId;
   customLabel?: string;
   customImageUrl?: string;
+  customImageScale?: number;
   scentName?: string;
   compact?: boolean;
 }
@@ -15,6 +16,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
   shape = 'viereck',
   customLabel,
   customImageUrl,
+  customImageScale = 1,
   scentName,
   compact = false,
 }) => {
@@ -32,7 +34,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
             <defs><clipPath id={clipId}>{outline}</clipPath></defs>
             {React.cloneElement(outline, { fill: '#FAF6EE', stroke: '#DDD2C0', strokeWidth: 2.5, strokeLinejoin: 'round' })}
             <circle cx="100" cy={isRound ? "18" : "34"} r="4.5" fill="#EDE5D6" stroke="#B8A58B" strokeWidth="1.5" />
-            {customImageUrl ? <image href={customImageUrl} x="22" y="22" width="156" height="156" preserveAspectRatio="xMidYMid meet" clipPath={`url(#${clipId})`} /> : (
+            {customImageUrl ? <image href={customImageUrl} x="22" y="22" width="156" height="156" preserveAspectRatio="xMidYMid meet" clipPath={`url(#${clipId})`} transform={`translate(${100 * (1 - customImageScale)} ${100 * (1 - customImageScale)}) scale(${customImageScale})`} /> : (
               <g clipPath={`url(#${clipId})`}><rect x="30" y="45" width="140" height="110" rx="8" fill="#F5EFE4" stroke="#C7B8A2" strokeDasharray="4 3" strokeWidth="1.5" /><text x="100" y="105" textAnchor="middle" fill="#786B5D" fontSize="12" fontFamily="sans-serif">Logo</text></g>
             )}
           </svg>
@@ -73,6 +75,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
                 height="64"
                 preserveAspectRatio="xMidYMid meet"
                 clipPath={`url(#${clipId})`}
+                transform={`translate(${100 * (1 - customImageScale)} ${100 * (1 - customImageScale)}) scale(${customImageScale})`}
               />
             ) : (
               <g>
@@ -312,7 +315,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
                 src={customImageUrl}
                 alt="Eigenes Grafik-Motiv"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain p-1"
+                className="w-full h-full object-contain p-1" style={{ transform: `scale(${customImageScale})` }}
               />
             </div>
           ) : (
