@@ -386,9 +386,16 @@ export default function App() {
             {/* 2-column Hero Split */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold text-[#4D4237] leading-[1.08] tracking-tight text-balance">
-                  {t.hero.title}
-                </h1>
+                <div className="flex flex-wrap items-center gap-4">
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold text-[#4D4237] leading-[1.08] tracking-tight text-balance">
+                    {t.hero.title}
+                  </h1>
+                  <img
+                    src="/images/Luxuriöser%20Auto-Duftanhänger%20mit%20Sportwagen.png"
+                    alt="Luxuriöser Auto-Duftanhänger mit Sportwagen"
+                    className="w-[min(10cm,40vw)] h-[5cm] max-w-full object-contain shrink-0"
+                  />
+                </div>
                 <p className="mt-5 text-base text-[#786B5D] leading-relaxed max-w-xl">
                   {t.hero.subtitle}
                 </p>
