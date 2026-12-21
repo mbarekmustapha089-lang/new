@@ -125,7 +125,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                       onClick={() => {
                         setSelectedShape(shape.id);
                         onSelectMotifId('custom');
-                        setQuantity((q) => Math.max(10, q));
+                        setQuantity((q) => Math.max(minQuantity, q));
                       }}
                       className={`inline-flex items-center justify-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap ${
                         isActive
@@ -250,12 +250,12 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                   <>
                     <Check className="w-4 h-4" />
                     <span>
-                      {t.catalog.added} · {formatEuro(effectiveQuantity * CARD_UNIT_PRICE)}
+                      Zum Warenkorb · 499 €
                     </span>
                   </>
                 ) : (
                   <span>
-                    {t.customizer.addCustomToCart} · {formatEuro(effectiveQuantity * CARD_UNIT_PRICE)}
+                    Zum Warenkorb · 499 €
                   </span>
                 )}
               </button>
