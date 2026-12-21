@@ -105,6 +105,14 @@ export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, str
     },
   },
   {
+    id: 'rund',
+    names: { de: 'Rund', en: 'Round', tr: 'Yuvarlak', sq: 'Rreth', it: 'Rotondo', bs: 'Okruglo', pt: 'Redondo', el: 'Στρογγυλό', fa: 'Round', ar: 'Round' },
+  },
+  {
+    id: 'dreieck',
+    names: { de: 'Dreieck', en: 'Triangle', tr: 'Üçgen', sq: 'Trekëndësh', it: 'Triangolo', bs: 'Trokut', pt: 'Triângulo', el: 'Τρίγωνο', fa: 'Triangle', ar: 'Triangle' },
+  },
+  {
     id: 'trikot',
     names: {
       de: 'Trikot',
