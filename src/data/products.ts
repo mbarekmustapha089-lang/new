@@ -40,7 +40,7 @@ export const SCENT_OPTIONS: { id: string; names: Record<LanguageCode, string> }[
   { id: 'burberry-weekend', names: makeUniformNames('Burberry Weekend') },
   { id: 'invictus', names: makeUniformNames('Invictus') },
   { id: 'woody', names: makeUniformNames('Woody') },
-  { id: 'issey-miyake', names: makeUniformNames('Issey Miyake') },
+  { id: 'issey-miyake', names: makeUniformNames('Issey Miyaki') },
 ];
 
 export const SHAPE_OPTIONS: { id: HangerShapeId; names: Record<LanguageCode, string> }[] = [
