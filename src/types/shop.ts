@@ -60,6 +60,7 @@ export interface CartItem {
   scent: string;
   customLabel?: string;
   customImagePreview?: string;
+  customImageScale?: number;
   unitPrice: number;
   quantity: number;
   imageUrl?: string;
