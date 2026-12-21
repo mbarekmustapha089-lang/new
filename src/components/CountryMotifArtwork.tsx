@@ -140,6 +140,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
                 height="82"
                 preserveAspectRatio="xMidYMid meet"
                 clipPath={`url(#${clipId})`}
+                transform={`translate(${100 * (1 - customImageScale)} ${100 * (1 - customImageScale)}) scale(${customImageScale})`}
               />
             ) : (
               <g>
@@ -204,6 +205,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
                 height="72"
                 preserveAspectRatio="xMidYMid meet"
                 clipPath={`url(#${clipId})`}
+                transform={`translate(${100 * (1 - customImageScale)} ${100 * (1 - customImageScale)}) scale(${customImageScale})`}
               />
             ) : (
               <g>
@@ -268,6 +270,7 @@ export const CountryMotifArtwork: React.FC<CountryMotifArtworkProps> = ({
                 height="94"
                 preserveAspectRatio="xMidYMid meet"
                 clipPath={`url(#${clipId})`}
+                transform={`translate(${100 * (1 - customImageScale)} ${100 * (1 - customImageScale)}) scale(${customImageScale})`}
               />
             ) : (
               <g>
