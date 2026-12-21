@@ -147,7 +147,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                 })}
               </div>
               <p className="mt-2.5 text-xs font-medium text-[#64765F]">
-                Dein Logo wird auf Motiv genau angepasst.
+                Dein Logo wird genau an das gewählte Motiv angepasst.
               </p>
             </div>
 
