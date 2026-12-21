@@ -140,7 +140,7 @@ export const MotifCustomizer: React.FC<MotifCustomizerProps> = ({
                 })}
               </div>
               <p className="mt-2.5 text-xs font-medium text-[#64765F]">
-                Mindestbestellung: 1.000 Stück · Gesamtpreis ab 499,00 €
+                Dein Motiv wird genau angepasst.
               </p>
             </div>
 
