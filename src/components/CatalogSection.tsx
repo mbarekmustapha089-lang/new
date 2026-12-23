@@ -112,7 +112,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                         {motif.imageUrl ? (
                           <ProductImage
                             src={motif.imageUrl}
-                            alt={motif.countryNames[lang]}
+                            alt={`${motif.countryNames[lang]} – personalisierter Auto-Duftanhänger mit Ländermotiv`}
                             className="w-full h-full object-contain p-3 mix-blend-multiply"
                           />
                         ) : (
@@ -241,7 +241,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       <div className="bg-[#F3ECE0] rounded-xl aspect-[4/3] overflow-hidden mb-4">
                         <ProductImage
                           src={bottle.imageUrl}
-                          alt={bottle.name[lang]}
+                          alt={`${bottle.name[lang]} – Autoduft im 10-ml-Glasflakon`}
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
                       </div>
