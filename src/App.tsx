@@ -502,6 +502,14 @@ export default function App() {
               <p>BIC: GENODEF1VRR</p>
               <p className="pt-2">USt-IdNr.: DE463689359</p>
             </div>
+            <div className="pt-5 mt-4 border-t border-[#DFD5C5] space-y-2">
+              <p className="font-semibold text-[#4D4237]">Mehr über unsere Autodüfte</p>
+              <p className="text-xs text-[#786B5D]">Entdecke personalisierte Autoduftanhänger mit eigenem Motiv oder Logo – für Privatkunden, Firmen und Vereine.</p>
+              <div className="flex flex-col gap-1 text-xs">
+                <a href="/autoduftanhaenger-personalisieren/" className="text-[#64765F] underline underline-offset-4 hover:text-[#4D4237]">Autoduftanhänger personalisieren</a>
+                <a href="/autoduft-mit-eigenem-logo/" className="text-[#64765F] underline underline-offset-4 hover:text-[#4D4237]">Autoduft mit eigenem Logo für Firmen und Vereine</a>
+              </div>
+            </div>
             <p className="text-xs text-[#786B5D] pt-4">{t.footer.rights}</p>
             <button type="button" onClick={() => setIsPrivacyOpen(true)} className="text-sm text-[#786B5D] underline underline-offset-4 hover:text-[#4D4237]">Datenschutzerklärung</button>
           </div>
